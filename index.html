@@ -5,6 +5,7 @@
 <title>Syamsul Ma'arief · Product Designer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./showcase.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -183,6 +184,83 @@
     [data-side]::-webkit-scrollbar{display:none;}
     [data-side-inner]{min-height:0 !important;}
   }
+  /* Craft gallery (homepage teaser + craft.html). Tiles share one height per row so the bento lines up.
+     To fill a slot: replace the .craft-ph span with <img src="uploads/craft-NN.png" alt="…">. */
+  [data-theme="light"]{--craft-line:rgba(24,24,27,.08); --craft-line-hover:rgba(24,24,27,.2); --craft-dot:rgba(24,24,27,.14);}
+  [data-theme="dark"]{--craft-line:rgba(255,255,255,.08); --craft-line-hover:rgba(255,255,255,.22); --craft-dot:rgba(255,255,255,.1);}
+  .craft-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px;}
+  .craft-tile{grid-column:span 2; position:relative; display:block; min-width:0; color:inherit; border-radius:14px;}
+  .craft-tile[data-size="md"]{grid-column:span 3;}
+  .craft-tile[data-size="lg"]{grid-column:span 4;}
+  .craft-media{position:relative; height:clamp(200px,21vw,280px); border-radius:14px; overflow:hidden; border:1px solid var(--craft-line); background:var(--panel); transition:border-color .25s ease;}
+  .craft-media img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .5s cubic-bezier(.22,.68,.24,1);}
+  a.craft-tile:hover .craft-media, a.craft-tile:focus-visible .craft-media{border-color:var(--craft-line-hover);}
+  a.craft-tile:hover .craft-media img{transform:scale(1.02);}
+  a.craft-tile:focus-visible{outline:none;}
+  a.craft-tile:focus-visible .craft-media{outline:2px solid var(--text); outline-offset:3px;}
+  .craft-ph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:16px; color:var(--faint); background-image:radial-gradient(var(--craft-dot) 1px, transparent 1.3px); background-size:16px 16px;}
+  .craft-ph::before{content:""; position:absolute; inset:10px; border:1px dashed var(--craft-line-hover); border-radius:8px; pointer-events:none;}
+  .craft-ph b{font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:600; color:var(--muted); letter-spacing:0.02em;}
+  .craft-ph span{font-size:0.74rem;}
+  /* Showcase tiles (showcase.js). A stage is a solid colour block with the UI sitting inside it,
+     like a product shot; the camera moves the screen, not the tile. */
+  .craft-media.is-stage{background:var(--stage, var(--panel)); border-color:transparent;}
+  .craft-screen{position:absolute; left:7%; right:7%; top:9%; bottom:-1px; overflow:hidden; border-radius:10px 10px 0 0; background:#FFFFFF; box-shadow:0 18px 40px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); isolation:isolate;}
+  .craft-screen img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top; will-change:transform; backface-visibility:hidden; transition:none !important;}
+  .craft-media video, .craft-screen video{display:block; width:100%; height:100%; object-fit:cover; object-position:center top;}
+  /* Device frames: phones on a colour stage, sized from the tile width (cqw) so the pair scales
+     with the tile and the bottom edge of the tile crops them, like a product shot. */
+  .craft-devices{position:absolute; inset:0; container-type:size; overflow:hidden;}
+  /* Proportions follow a Pixel 8: screen corner about 9.4% of its width, thin even bezel. --u is the sizing unit: 1% of the tile width, or more on squarer tiles so the phones stay big and cropped */
+  .craft-phone{--u:max(1cqw, 1.1cqh); position:absolute; width:calc(var(--u) * 42); aspect-ratio:720/1600; box-sizing:content-box; padding:calc(var(--u) * 1.5); border-radius:calc(var(--u) * 5.5); background:#0E0F11; box-shadow:0 0 0 calc(var(--u) * 0.25) rgba(255,255,255,.14) inset, 0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(8,30,60,.28), 0 calc(var(--u) * 0.6) calc(var(--u) * 1.4) rgba(8,30,60,.18); transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .craft-phone::after{content:""; position:absolute; left:50%; top:calc(var(--u) * 2.9); width:calc(var(--u) * 1.6); height:calc(var(--u) * 1.6); margin-left:calc(var(--u) * -0.8); border-radius:50%; background:#0E0F11; box-shadow:0 0 0 calc(var(--u) * 0.25) rgba(255,255,255,.06);}
+  .craft-phone .craft-screen-m{position:relative; width:100%; height:100%; border-radius:calc(var(--u) * 4); overflow:hidden; background:#FFFFFF;}
+  .craft-media .craft-phone img{width:100%; height:100%; object-fit:cover; object-position:center top; transform:none !important; transition:none;}
+  .craft-phone.is-a{left:5cqw; top:10%;}
+  .craft-phone.is-b{left:calc(5cqw + var(--u) * 46.4); top:20%;}
+  .craft-tile:hover .craft-phone.is-a{transform:translateY(calc(var(--u) * -1.2));}
+  .craft-tile:hover .craft-phone.is-b{transform:translateY(calc(var(--u) * -0.6));}
+  .craft-phone.is-solo{width:calc(var(--u) * 46); left:calc(50% - var(--u) * 24.4); top:9%;}
+  .craft-tile:hover .craft-phone.is-solo{transform:translateY(calc(var(--u) * -1));}
+  /* Long screenshots start at their real height, top-aligned, so nothing jumps when showcase.js takes over */
+  .craft-media [data-scroll-shot] img, .craft-media .craft-phone [data-scroll-shot] img{height:auto; object-fit:fill; will-change:transform;}
+  @media (prefers-reduced-motion: reduce){ .craft-phone{transition:none;} .craft-tile:hover .craft-phone{transform:none;} }
+  /* Caption sits inside the shot and only shows on hover or keyboard focus, so the work gets the space */
+  .craft-cap{position:absolute; left:1px; right:1px; bottom:1px; margin:0; display:flex; flex-direction:column; gap:3px; padding:36px 18px 15px; border-radius:0 0 13px 13px; background:linear-gradient(to top, rgba(9,9,10,.8) 0%, rgba(9,9,10,.5) 55%, rgba(9,9,10,0) 100%); opacity:0; transform:translateY(6px); transition:opacity .25s ease, transform .25s ease; pointer-events:none;}
+  .craft-tile:hover .craft-cap, .craft-tile:focus-within .craft-cap{opacity:1; transform:none;}
+  .craft-t{font-size:0.92rem; font-weight:500; color:#FFFFFF;}
+  .craft-d{font-size:0.82rem; line-height:1.5; color:rgba(255,255,255,.78); max-width:52ch;}
+  /* Touch screens have no hover: keep the title visible, drop the second line to stay clean */
+  /* Touch screens have no hover: the title sits under the tile as plain text instead of covering the mockup */
+  @media (hover:none){
+    .craft-tile .craft-cap{position:static; opacity:1; transform:none; background:none; padding:9px 2px 0; border-radius:0;}
+    .craft-tile .craft-t{display:block; color:var(--text); font-size:0.84rem; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .craft-d{display:none;}
+  }
+  .craft-badge{display:inline-flex; align-items:center; gap:6px; position:absolute; left:14px; top:14px; padding:6px 12px; border-radius:100px; background:var(--inv-bg); color:var(--inv-text); font-size:0.76rem; font-weight:500;}
+  .craft-more .craft-media{display:flex; flex-direction:column; justify-content:flex-end; padding:20px; background:transparent; border-style:dashed; border-color:var(--craft-line-hover);}
+  .craft-more .cm-l{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:0.9rem; font-weight:500; color:var(--text);}
+  .craft-more .cm-l svg{transition:transform .28s cubic-bezier(.22,.68,.24,1);}
+  .craft-more:hover .craft-media{border-color:var(--muted);}
+  .craft-more:hover .cm-l svg{transform:translateX(3px);}
+  @media (max-width:980px){
+    .craft-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; grid-auto-flow:row dense;}
+    .craft-tile, .craft-tile[data-size="md"]{grid-column:span 1;}
+    .craft-tile[data-size="lg"]{grid-column:span 2;}
+    .craft-media{height:clamp(150px,34vw,240px);}
+  }
+  @media (max-width:600px){
+    .craft-grid{gap:12px;}
+    .craft-cap{padding:26px 12px 11px;}
+    .craft-media{height:auto; aspect-ratio:1/1;}
+    .craft-tile[data-size="lg"] .craft-media{aspect-ratio:16/10;}
+    .craft-ph span{display:none;}
+    .craft-t{font-size:0.86rem;}
+    .craft-d{font-size:0.78rem;}
+    .craft-more .craft-media{padding:16px;}
+    .craft-more .cm-l{font-size:0.84rem;}
+  }
+  @media (prefers-reduced-motion: reduce){ .craft-media img, .craft-more .cm-l svg, .craft-cap{transition:none;} }
 </style>
 </helmet>
 
@@ -208,7 +286,7 @@
               <img src="uploads/avatar.jpeg" alt="Syamsul Ma'arief" style="width:100%; height:100%; object-fit:cover; display:block;">
             </div>
           </div>
-          <h1 style="font-size:clamp(1.5rem,2vw,1.95rem); font-weight:500; line-height:1.18; letter-spacing:-0.02em; margin:0 0 24px; color:var(--text);">Hi, I'm Syamsul. I connect <span class="hl">design, data and business</span>, helping teams think clearly about hard problems, <span style="color: var(--muted);">then make the answer usable.</span></h1>
+          <h1 style="font-size:clamp(1.5rem,2vw,1.95rem); font-weight:500; line-height:1.18; letter-spacing:-0.02em; margin:0 0 24px; color:var(--text);">Hi, I'm Syamsul. I design <span class="hl">complex systems</span> <span style="color: var(--muted);">that feel obvious.</span></h1>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a data-btn="" href="mailto:maarief.syamsul12@gmail.com" style="display:inline-flex; align-items:center; gap:9px; background:var(--inv-bg); color:var(--inv-text); padding:11px 20px; border-radius:100px; font-size:0.86rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.88">Work with me</a>
             <a data-btn="" href="about.html" style="display:inline-flex; align-items:center; gap:9px; border:1px solid var(--line); color:var(--text); padding:11px 20px; border-radius:100px; font-size:0.86rem; font-weight:500; transition:border-color .25s ease;" style-hover="border-color:var(--muted)">About me</a>
@@ -297,6 +375,54 @@
         </div>
       </section>
 
+      <!-- CRAFT TEASER: a nudge to craft.html -->
+      <section id="craft" data-sec="">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap;">
+          <h2 data-sec-h="" style="font-size:1.05rem; font-weight:600; letter-spacing:-0.01em; margin:0;">Craft</h2>
+        </div>
+        <div class="craft-grid">
+          <!-- CRAFT 01: e-Meterai landing page, captured from e-meterai.inadigital.design. The page scrolls by itself: hero, steps, then the SSCASN card. -->
+          <figure class="craft-tile" data-size="lg" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#F6DCE6;">
+              <div class="craft-screen" data-scroll-shot="" data-scroll-stops="0.25,0.5,0.75,1" data-scroll-move="1800" data-scroll-back="2800"><img src="uploads/craft-emeterai.jpg" alt="e-Meterai landing page: hero with a stamped statement letter, three-step guide and the SSCASN preparation card"></div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">PERURI · e-Meterai landing page</span></figcaption>
+          </figure>
+          <!-- CRAFT 02: two phone screens on a colour stage. Swap the two img src for any pair of 720x1600 shots. -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#D8E8F6;">
+              <div class="craft-devices">
+                <div class="craft-phone is-a"><div class="craft-screen-m"><img src="uploads/craft-radiology-home.png" alt="Patient home: next scan appointment, report upload and second opinion entry points"></div></div>
+                <div class="craft-phone is-b"><div class="craft-screen-m"><img src="uploads/craft-radiology-reports.png" alt="My Reports: filtered list of scans with status and quick actions"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">Radiology app · Home &amp; reports</span></figcaption>
+          </figure>
+          <!-- CRAFT 03: hiking app home. One phone; the long screenshot scrolls by itself (showcase.js, data-scroll-shot). -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#F3E3CE;">
+              <div class="craft-devices">
+                <div class="craft-phone is-solo"><div class="craft-screen-m" data-scroll-shot="" data-scroll-stops="0.3,0.62,1"><img src="uploads/craft-hiking-home.webp" alt="Hiking app home, scrolling from the greeting and search down through beginner picks, categories, popular mountains and regions"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">Hiking app · Home</span></figcaption>
+          </figure>
+          <!-- CRAFT 04: eFarm app, two phone screens on a colour stage -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#D3ECE4;">
+              <div class="craft-devices">
+                <div class="craft-phone is-a"><div class="craft-screen-m"><img src="uploads/craft-efarm-home.webp" alt="eFarm home: pond selector, daily water report with a pH alert, and shortcuts for farming tools"></div></div>
+                <div class="craft-phone is-b"><div class="craft-screen-m"><img src="uploads/craft-efarm-feed.webp" alt="Feed catalogue: search, price filters and a grid of shrimp feed products with order buttons"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">eFishery · eFarm home &amp; feed store</span></figcaption>
+          </figure>
+          <a class="craft-tile craft-more" href="craft.html" data-size="sm" aria-label="See all 8 craft pieces">
+            <div class="craft-media"><span class="cm-l">See all 8 pieces <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></span></div>
+          </a>
+        </div>
+      </section>
+
       <!-- WHAT THEY SAY -->
       <section id="testimonials" data-sec="">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px;">
@@ -369,6 +495,7 @@
         <div class="foot-cols">
           <nav aria-label="Footer" class="foot-col">
             <a href="#work">Work</a>
+            <a href="craft.html">Craft</a>
             <a href="about.html">About</a>
           </nav>
           <div class="foot-col foot-col-end">
@@ -381,7 +508,7 @@
         </div>
       </div>
       <div class="foot-bar">
-        <span>Last update: <time datetime="2026-12-01">01/12/2026</time></span>
+        <span>Last update: <time datetime="2026-12-09">09/12/2026</time></span>
         <span>© 2026 · <abbr title="Syamsul Ma'arief" style="text-decoration:none;">SM</abbr></span>
       </div>
     </div>

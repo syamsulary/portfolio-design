@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Craft · Syamsul Ma'arief</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./showcase.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+  body{margin:0;background:#FFFFFF;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:#EAEAEA;color:#09090A;}
+  [data-btn]{transition:transform .28s cubic-bezier(.22,.68,.24,1), opacity .25s ease, border-color .25s ease, background .25s ease !important;}
+  [data-btn]:hover{transform:translateY(-2px);}
+  [data-side],main{min-width:0;}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} [data-btn]{transition:none !important;}}
+  @media (max-width:980px){
+    [data-layout]{grid-template-columns:minmax(0,1fr) !important; gap:0 !important; padding:0 22px !important;}
+    [data-side]{position:static !important; height:auto !important; padding:64px 0 32px !important; border-bottom:1px solid var(--line);}
+    [data-side-inner]{display:block !important; min-height:auto !important; max-width:620px !important;}
+    [data-side-inner]>div:last-child{display:none !important;}
+    #bio{border-top:none !important; padding-top:20px !important;}
+  }
+  @media (max-width:700px){
+    [data-row]{grid-template-columns:minmax(0,1fr) !important; gap:14px !important;}
+    [data-bio]{grid-template-columns:minmax(0,1fr) !important;}
+    [data-bio] img{order:-1; max-width:120px !important;}
+    [data-skills]{grid-template-columns:minmax(0,1fr) !important; gap:20px !important;}
+    [data-skills]>div{padding:0 !important; border-left:0 !important;}
+    [data-row]>h2{border-right:0; padding-right:0; padding-bottom:0;}
+    [data-row]>div{padding-left:0; padding-top:14px;}
+  }
+  @media (max-width:600px){
+    [data-layout]{padding:0 16px !important;}
+    [data-theme-toggle]{right:16px !important; bottom:18px !important;}
+  }
+  /* Ruled frame (same system as the homepage): rails on the container, a centre rail,
+     and full-width rules between sections. Every line sits on a content boundary. */
+  [data-sec]{padding:56px 40px; border-top:1px solid var(--line); margin:0 !important;}
+  main>section[data-sec]:first-of-type{border-top:0;}
+  [data-sec-h]{position:relative;}
+  [data-sec-h]::before{content:""; position:absolute; left:-41px; top:50%; width:3px; height:16px; transform:translateY(-50%); background:var(--tick, var(--text));}
+  [data-row]{padding:0 40px !important; gap:0 !important;}
+  [data-row]>*{padding-block:40px;}
+  [data-row]>h2{margin:0 !important; padding-right:24px; border-right:1px solid var(--line);}
+  [data-row]>h2::before{top:calc(40px + 0.6em); transform:translateY(-50%);}
+  [data-row]>div{padding-left:28px;}
+  [data-skills]{gap:0 !important;}
+  [data-skills]>div{padding:0 20px;}
+  [data-skills]>div:first-child{padding-left:0;}
+  [data-skills]>div+div{border-left:1px solid var(--line);}
+  @media (max-width:980px){
+    [data-frame]{margin:0 12px !important; background:none !important; padding:0 !important;}
+    [data-side]{padding:56px 20px 32px !important;}
+    [data-sec]{padding:36px 20px;}
+    [data-sec-h]::before{left:-21px;}
+    [data-row]{padding:0 20px !important;}
+  }
+  @media (max-width:700px){
+    [data-row]>h2{border-right:0 !important; padding-right:0 !important; padding-bottom:0 !important;}
+    [data-row]>div{padding-left:0 !important; padding-top:14px !important;}
+    [data-skills]>div{padding:0 !important; border-left:0 !important;}
+  }
+  #contact a{flex-wrap:wrap; row-gap:4px;}
+  @media (max-width:700px){ [data-skills]{gap:20px 0 !important;} }
+  /* Reveal footer: the page sits on an opaque layer above a fixed footer. */
+  [data-frame]{background-color:var(--bg) !important; box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax);}
+  [data-foot-spacer]{height:var(--foot-h);}
+  :root{--foot-h:520px;}
+  [data-reveal-foot]{position:fixed; left:0; right:0; bottom:0; z-index:0; height:var(--foot-h); background:var(--foot-bg); color:var(--foot-text);}
+  .foot-inner{max-width:1220px; height:100%; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; border-left:1px solid var(--foot-line); border-right:1px solid var(--foot-line);}
+  .foot-left{display:flex; flex-direction:column; border-right:1px solid var(--foot-line); min-width:0;}
+  .foot-canvas{flex:1; min-height:80px; background-image:radial-gradient(var(--foot-dot) 1px, transparent 1.3px); background-size:20px 20px; border-bottom:1px solid var(--foot-line);}
+  .foot-lead{margin:0; padding:20px 28px; font-size:1.02rem; border-bottom:1px solid var(--foot-line);}
+  .foot-row{display:grid; grid-template-columns:150px minmax(0,1fr); border-bottom:1px solid var(--foot-line); transition:background .2s ease;}
+  .foot-row:hover{background:var(--foot-hover);}
+  .foot-row>span{padding:18px 28px;}
+  .foot-k{color:var(--foot-text); border-right:1px solid var(--foot-line);}
+  .foot-v{color:var(--foot-muted); display:flex; align-items:center; gap:8px; min-width:0; overflow-wrap:break-word;}
+  .foot-right{display:flex; flex-direction:column; min-width:0;}
+  .foot-name{padding:44px 36px 36px; border-bottom:1px solid var(--foot-line);}
+  .foot-title{margin:0; font-size:clamp(2.2rem,3.6vw,3.4rem); font-weight:600; letter-spacing:-0.03em; line-height:1.02;}
+  .foot-sub{margin:12px 0 0; color:var(--foot-muted); font-size:0.95rem;}
+  .foot-cols{flex:1; display:grid; grid-template-columns:1fr 1fr;}
+  .foot-col{display:flex; flex-direction:column; gap:14px; padding:32px 36px;}
+  .foot-col a{color:var(--foot-text); font-size:1.02rem; width:fit-content;}
+  .foot-col a:hover{text-decoration:underline; text-underline-offset:4px;}
+  .foot-col-end{border-left:1px solid var(--foot-line); flex-direction:column; justify-content:space-between; align-items:flex-start; gap:20px;}
+  .foot-theme{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; border-radius:50%; border:1px solid var(--foot-line); color:var(--foot-text); display:inline-flex; align-items:center; justify-content:center; transition:border-color .2s ease;}
+  .foot-theme:hover{border-color:var(--foot-muted);}
+  .foot-theme:focus-visible{outline:2px solid var(--foot-text); outline-offset:3px;}
+  .foot-top{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; color:var(--foot-muted); font-size:0.95rem; padding:10px 0;}
+  .foot-top:hover{color:var(--foot-text);}
+  .foot-bar{grid-column:1 / -1; display:flex; justify-content:space-between; gap:16px; padding:16px 28px; border-top:1px solid var(--foot-line); color:var(--foot-muted); font-size:0.82rem;}
+  [data-reveal-foot] a:focus-visible, .foot-top:focus-visible{outline:2px solid var(--foot-text); outline-offset:3px;}
+  /* Small screens or short viewports: a plain footer, because a fixed one would cut its own content */
+  @media (max-width:980px), (max-height:700px){
+    [data-foot-spacer]{display:none;}
+    [data-reveal-foot]{position:relative; height:auto;}
+    [data-frame]{box-shadow:none; clip-path:none;}
+  }
+  @media (max-width:980px){
+    .foot-inner{grid-template-columns:minmax(0,1fr); border:0;}
+    .foot-left{border-right:0;}
+    .foot-canvas{min-height:72px;}
+    .foot-row{grid-template-columns:110px minmax(0,1fr);}
+    .foot-row>span{padding:16px 20px;}
+    .foot-lead{padding:18px 20px;}
+    .foot-name{padding:36px 20px 28px; border-top:0;}
+    .foot-col{padding:24px 20px;}
+    .foot-bar{flex-direction:column; padding:16px 20px;}
+  }
+  @media (max-width:480px){
+    .foot-row{grid-template-columns:minmax(0,1fr);}
+    .foot-k{border-right:0; padding-bottom:2px !important;}
+    .foot-v{padding-top:0 !important;}
+  }
+  /* Sticky sidebar must never hide its own content on short screens */
+  @media (min-width:981px){
+    [data-side]{overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;}
+    [data-side]::-webkit-scrollbar{display:none;}
+    [data-side-inner]{min-height:0 !important;}
+  }
+  /* Craft gallery (homepage teaser + craft.html). Tiles share one height per row so the bento lines up.
+     To fill a slot: replace the .craft-ph span with <img src="uploads/craft-NN.png" alt="…">. */
+  [data-theme="light"]{--craft-line:rgba(24,24,27,.08); --craft-line-hover:rgba(24,24,27,.2); --craft-dot:rgba(24,24,27,.14);}
+  [data-theme="dark"]{--craft-line:rgba(255,255,255,.08); --craft-line-hover:rgba(255,255,255,.22); --craft-dot:rgba(255,255,255,.1);}
+  .craft-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px;}
+  .craft-tile{grid-column:span 2; position:relative; display:block; min-width:0; color:inherit; border-radius:14px;}
+  .craft-tile[data-size="md"]{grid-column:span 3;}
+  .craft-tile[data-size="lg"]{grid-column:span 4;}
+  .craft-tile[data-size="xl"]{grid-column:1 / -1;}
+  .craft-tile[data-size="xl"] .craft-media{height:clamp(300px,34vw,460px);}
+  .craft-media{position:relative; height:clamp(200px,21vw,280px); border-radius:14px; overflow:hidden; border:1px solid var(--craft-line); background:var(--panel); transition:border-color .25s ease;}
+  .craft-media img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .5s cubic-bezier(.22,.68,.24,1);}
+  a.craft-tile:hover .craft-media, a.craft-tile:focus-visible .craft-media{border-color:var(--craft-line-hover);}
+  a.craft-tile:hover .craft-media img{transform:scale(1.02);}
+  a.craft-tile:focus-visible{outline:none;}
+  a.craft-tile:focus-visible .craft-media{outline:2px solid var(--text); outline-offset:3px;}
+  .craft-ph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:16px; color:var(--faint); background-image:radial-gradient(var(--craft-dot) 1px, transparent 1.3px); background-size:16px 16px;}
+  .craft-ph::before{content:""; position:absolute; inset:10px; border:1px dashed var(--craft-line-hover); border-radius:8px; pointer-events:none;}
+  .craft-ph b{font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:600; color:var(--muted); letter-spacing:0.02em;}
+  .craft-ph span{font-size:0.74rem;}
+  /* Showcase tiles (showcase.js). A stage is a solid colour block with the UI sitting inside it,
+     like a product shot; the camera moves the screen, not the tile. */
+  .craft-media.is-stage{background:var(--stage, var(--panel)); border-color:transparent;}
+  .craft-screen{position:absolute; left:7%; right:7%; top:9%; bottom:-1px; overflow:hidden; border-radius:10px 10px 0 0; background:#FFFFFF; box-shadow:0 18px 40px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); isolation:isolate;}
+  .craft-screen img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top; will-change:transform; backface-visibility:hidden; transition:none !important;}
+  .craft-screen.is-left img{object-position:left top;}
+  .craft-media video, .craft-screen video{display:block; width:100%; height:100%; object-fit:cover; object-position:center top;}
+  /* Device frames: phones on a colour stage, sized from the tile width (cqw) so the pair scales
+     with the tile and the bottom edge of the tile crops them, like a product shot. */
+  .craft-devices{position:absolute; inset:0; container-type:size; overflow:hidden;}
+  /* Proportions follow a Pixel 8: screen corner about 9.4% of its width, thin even bezel. --u is the sizing unit: 1% of the tile width, or more on squarer tiles so the phones stay big and cropped */
+  .craft-phone{--u:max(1cqw, 1.1cqh); position:absolute; width:calc(var(--u) * 42); aspect-ratio:720/1600; box-sizing:content-box; padding:calc(var(--u) * 1.5); border-radius:calc(var(--u) * 5.5); background:#0E0F11; box-shadow:0 0 0 calc(var(--u) * 0.25) rgba(255,255,255,.14) inset, 0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(8,30,60,.28), 0 calc(var(--u) * 0.6) calc(var(--u) * 1.4) rgba(8,30,60,.18); transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .craft-phone::after{content:""; position:absolute; left:50%; top:calc(var(--u) * 2.9); width:calc(var(--u) * 1.6); height:calc(var(--u) * 1.6); margin-left:calc(var(--u) * -0.8); border-radius:50%; background:#0E0F11; box-shadow:0 0 0 calc(var(--u) * 0.25) rgba(255,255,255,.06);}
+  .craft-phone .craft-screen-m{position:relative; width:100%; height:100%; border-radius:calc(var(--u) * 4); overflow:hidden; background:#FFFFFF;}
+  .craft-media .craft-phone img{width:100%; height:100%; object-fit:cover; object-position:center top; transform:none !important; transition:none;}
+  .craft-phone.is-a{left:5cqw; top:10%;}
+  .craft-phone.is-b{left:calc(5cqw + var(--u) * 46.4); top:20%;}
+  .craft-tile:hover .craft-phone.is-a{transform:translateY(calc(var(--u) * -1.2));}
+  .craft-tile:hover .craft-phone.is-b{transform:translateY(calc(var(--u) * -0.6));}
+  .craft-phone.is-solo{width:calc(var(--u) * 46); left:calc(50% - var(--u) * 24.4); top:9%;}
+  .craft-tile:hover .craft-phone.is-solo{transform:translateY(calc(var(--u) * -1));}
+  /* Long screenshots start at their real height, top-aligned, so nothing jumps when showcase.js takes over */
+  .craft-media [data-scroll-shot] img, .craft-media .craft-phone [data-scroll-shot] img{height:auto; object-fit:fill; will-change:transform;}
+  /* Tablet + phone pair, centred as one group (tablet 10.8 to 74.9cqw, phone 68.8 to 89.2cqw): an iPad-like tablet in landscape with the phone in front of its right edge.
+     --t is 1% of the tablet width. Tablet corners follow iPad proportions (small radius, even bezel). */
+  .craft-tablet{--t:0.62cqw; position:absolute; left:10.8cqw; top:max(10%, calc(50% - 24cqw)); width:calc(var(--t) * 100); aspect-ratio:1600/1199; box-sizing:content-box; padding:calc(var(--t) * 1.7); border-radius:calc(var(--t) * 3.9); background:#0E0F11; box-shadow:0 0 0 calc(var(--t) * 0.25) rgba(255,255,255,.14) inset, 0 calc(var(--t) * 3) calc(var(--t) * 8) rgba(8,30,60,.26), 0 calc(var(--t) * 0.6) calc(var(--t) * 1.6) rgba(8,30,60,.16); transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .craft-tablet::after{content:""; position:absolute; left:50%; top:calc(var(--t) * 0.55); width:calc(var(--t) * 0.6); height:calc(var(--t) * 0.6); margin-left:calc(var(--t) * -0.3); border-radius:50%; background:#2A2C30;}
+  .craft-tablet .craft-screen-m{position:relative; width:100%; height:100%; border-radius:calc(var(--t) * 2.2); overflow:hidden; background:#FFFFFF;}
+  .craft-media .craft-tablet img{width:100%; height:100%; object-fit:cover; object-position:center top; transform:none !important; transition:none;}
+  .craft-phone.is-front{--u:calc(19cqw / 42); left:68.8cqw; top:calc(max(10%, calc(50% - 24cqw)) + 7.3cqw); z-index:1;}
+  .craft-tile:hover .craft-tablet{transform:translateY(-0.5cqw);}
+  .craft-tile:hover .craft-phone.is-front{transform:translateY(-1.1cqw);}
+  @media (prefers-reduced-motion: reduce){ .craft-phone, .craft-tablet{transition:none;} .craft-tile:hover .craft-tablet{transform:none;} .craft-tile:hover .craft-phone{transform:none;} }
+  /* Caption sits inside the shot and only shows on hover or keyboard focus, so the work gets the space */
+  .craft-cap{position:absolute; left:1px; right:1px; bottom:1px; margin:0; display:flex; flex-direction:column; gap:3px; padding:36px 18px 15px; border-radius:0 0 13px 13px; background:linear-gradient(to top, rgba(9,9,10,.8) 0%, rgba(9,9,10,.5) 55%, rgba(9,9,10,0) 100%); opacity:0; transform:translateY(6px); transition:opacity .25s ease, transform .25s ease; pointer-events:none;}
+  .craft-tile:hover .craft-cap, .craft-tile:focus-within .craft-cap{opacity:1; transform:none;}
+  .craft-t{font-size:0.92rem; font-weight:500; color:#FFFFFF;}
+  .craft-d{font-size:0.82rem; line-height:1.5; color:rgba(255,255,255,.78); max-width:52ch;}
+  /* Touch screens have no hover: keep the title visible, drop the second line to stay clean */
+  /* Touch screens have no hover: the title sits under the tile as plain text instead of covering the mockup */
+  @media (hover:none){
+    .craft-tile .craft-cap{position:static; opacity:1; transform:none; background:none; padding:9px 2px 0; border-radius:0;}
+    .craft-tile .craft-t{display:block; color:var(--text); font-size:0.84rem; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    .craft-d{display:none;}
+  }
+  .craft-badge{display:inline-flex; align-items:center; gap:6px; position:absolute; left:14px; top:14px; padding:6px 12px; border-radius:100px; background:var(--inv-bg); color:var(--inv-text); font-size:0.76rem; font-weight:500;}
+  .craft-more .craft-media{display:flex; flex-direction:column; justify-content:space-between; padding:20px; background:transparent; border-style:dashed; border-color:var(--craft-line-hover);}
+  .craft-more .cm-n{font-size:clamp(1.8rem,3vw,2.4rem); font-weight:600; letter-spacing:-0.03em; color:var(--text); line-height:1;}
+  .craft-more .cm-l{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:0.9rem; font-weight:500; color:var(--text);}
+  .craft-more .cm-l svg{transition:transform .28s cubic-bezier(.22,.68,.24,1);}
+  .craft-more:hover .craft-media{border-color:var(--muted);}
+  .craft-more:hover .cm-l svg{transform:translateX(3px);}
+  @media (max-width:980px){
+    .craft-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; grid-auto-flow:row dense;}
+    .craft-tile, .craft-tile[data-size="md"]{grid-column:span 1;}
+    .craft-tile[data-size="lg"], .craft-tile[data-size="xl"]{grid-column:span 2;}
+    .craft-media{height:clamp(150px,34vw,240px);}
+  }
+  @media (max-width:600px){
+    .craft-grid{gap:12px;}
+    .craft-cap{padding:26px 12px 11px;}
+    .craft-media{height:auto; aspect-ratio:1/1;}
+    .craft-tile[data-size="lg"] .craft-media, .craft-tile[data-size="xl"] .craft-media{height:auto; aspect-ratio:16/10;}
+    .craft-media.is-pos .craft-devices{transform:scale(1.22);}
+    .craft-ph span{display:none;}
+    .craft-t{font-size:0.86rem;}
+    .craft-d{font-size:0.78rem;}
+    .craft-more .craft-media{padding:16px;}
+    .craft-more .cm-l{font-size:0.84rem;}
+  }
+  @media (prefers-reduced-motion: reduce){ .craft-media img, .craft-more .cm-l svg, .craft-cap{transition:none;} }
+  /* Full-width gallery page (ramp.design style): a short header, then the grid edge to edge */
+  [data-craft-head]{padding:28px 40px 40px;}
+  [data-craft-head] .ch-top{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:48px;}
+  [data-craft-head] .ch-title{display:flex; align-items:flex-end; justify-content:space-between; gap:24px 48px; flex-wrap:wrap;}
+  [data-craft-head] .ch-meta{max-width:460px;}
+  main>[data-craft-page]{padding:0 40px 72px !important; border-top:0 !important;}
+  [data-craft-page] .craft-media{height:clamp(240px,24vw,380px);}
+  @media (max-width:980px){
+    [data-craft-head]{padding:24px 20px 32px;}
+    [data-craft-head] .ch-top{margin-bottom:36px;}
+    main>[data-craft-page]{padding:0 20px 48px !important;}
+    [data-craft-page] .craft-media{height:clamp(160px,36vw,280px);}
+  }
+  @media (max-width:600px){
+    [data-craft-head] .ch-top a[data-btn]{padding:9px 14px !important; font-size:0.8rem !important;}
+    [data-craft-page] .craft-media{height:auto;}
+  }
+</style>
+</helmet>
+
+<div id="root" data-theme="light" style="--bg:#FFFFFF; --line:rgba(24,24,27,0.12); --line2:rgba(24,24,27,0.08); --text:#18181B; --muted:#4B4B53; --faint:#6B6B74; --green:#0B7E58; --chip:rgba(24,24,27,0.035); --panel:#F4F4F5; --inv-bg:#18181B; --inv-text:#FFFFFF; --dock-bg:rgba(255,255,255,0.86); --grid-line:rgba(24,24,27,0.06); --c-efishery:#0B7E58; --c-potensiku:#9A6200; --c-alem:#0F779E; --on-accent:#FFFFFF; --foot-bg:#111113; --foot-text:#FAFAFA; --foot-muted:#A1A1AA; --foot-line:rgba(255,255,255,0.12); --foot-dot:rgba(255,255,255,0.14); --foot-hover:rgba(255,255,255,0.05); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
+
+
+  <div data-frame="" style="position:relative; z-index:1; max-width:1440px; margin:0 auto; padding:0; border-left:1px solid var(--line); border-right:1px solid var(--line); min-height:100vh;">
+
+    <!-- PAGE HEADER: no sidebar here, the gallery gets the full width -->
+    <header data-craft-head="">
+      <div class="ch-top">
+        <a href="index.html#craft" aria-label="Back to home" style="width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); transition:border-color .2s ease;" style-hover="border-color:var(--muted)">←</a>
+      </div>
+      <div class="ch-title">
+        <div>
+          <h1 style="font-size:clamp(2.1rem,3.6vw,3.2rem); font-weight:600; line-height:1.04; letter-spacing:-0.03em; margin:0; color:var(--text);">Selected craft</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- RIGHT SCROLL COLUMN -->
+    <main style="padding:0; min-width:0;">
+
+      <section id="craft" data-sec="" data-craft-page="">
+        <div class="craft-grid">
+          <!-- CRAFT 01: Dibalik Kemudi delivery order detail, static screen frame -->
+          <figure class="craft-tile" data-size="lg" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#D9EFE3;">
+              <div class="craft-screen"><img src="uploads/craft-delivery-do.webp" alt="Dibalik Kemudi delivery order detail: DO summary, pick-up and drop-off report, and the delivery log"></div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">eFishery · Delivery order detail</span></figcaption>
+          </figure>
+          <!-- CRAFT 02: two phone screens on a colour stage. Swap the two img src for any pair of 720x1600 shots. -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#D8E8F6;">
+              <div class="craft-devices">
+                <div class="craft-phone is-a"><div class="craft-screen-m"><img src="uploads/craft-radiology-home.png" alt="Patient home: next scan appointment, report upload and second opinion entry points"></div></div>
+                <div class="craft-phone is-b"><div class="craft-screen-m"><img src="uploads/craft-radiology-reports.png" alt="My Reports: filtered list of scans with status and quick actions"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">Radiology app · Home &amp; reports</span></figcaption>
+          </figure>
+          <!-- CRAFT 03: hiking app home. One phone; the long screenshot scrolls by itself (showcase.js, data-scroll-shot). -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#F3E3CE;">
+              <div class="craft-devices">
+                <div class="craft-phone is-solo"><div class="craft-screen-m" data-scroll-shot="" data-scroll-stops="0.3,0.62,1"><img src="uploads/craft-hiking-home.webp" alt="Hiking app home, scrolling from the greeting and search down through beginner picks, categories, popular mountains and regions"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">Hiking app · Home</span></figcaption>
+          </figure>
+          <!-- CRAFT 04: eFarm app, two phone screens on a colour stage -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#D3ECE4;">
+              <div class="craft-devices">
+                <div class="craft-phone is-a"><div class="craft-screen-m"><img src="uploads/craft-efarm-home.webp" alt="eFarm home: pond selector, daily water report with a pH alert, and shortcuts for farming tools"></div></div>
+                <div class="craft-phone is-b"><div class="craft-screen-m"><img src="uploads/craft-efarm-feed.webp" alt="Feed catalogue: search, price filters and a grid of shrimp feed products with order buttons"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">eFishery · eFarm home &amp; feed store</span></figcaption>
+          </figure>
+          <!-- CRAFT 05: Potensiku app, two phones; both long screens scroll by themselves, staggered (data-scroll-delay) -->
+          <figure class="craft-tile" data-size="sm" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#F6EDC4;">
+              <div class="craft-devices">
+                <div class="craft-phone is-a"><div class="craft-screen-m" data-scroll-shot="" data-scroll-stops="0.5,1"><img src="uploads/craft-potensiku-discover.webp" alt="Potensiku discover: three assessment cards for personality, interest and talent, one in progress"></div></div>
+                <div class="craft-phone is-b"><div class="craft-screen-m" data-scroll-shot="" data-scroll-stops="0.45,1" data-scroll-delay="1600"><img src="uploads/craft-potensiku-result.webp" alt="Potensiku test result: ranked interest scores with bars and a personality description"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">Potensiku · Discover &amp; test result</span></figcaption>
+          </figure>
+          <!-- CRAFT 06: cashier app, tablet + phone in one shot -->
+          <figure class="craft-tile" data-size="md" style="margin:0;">
+            <div class="craft-media is-stage is-pos" style="--stage:#E7E4DE;">
+              <div class="craft-devices">
+                <div class="craft-tablet"><div class="craft-screen-m"><img src="uploads/craft-pos-tablet.webp" alt="Cashier app on tablet: keypad beside the checkout list with order notes, quantities and payment"></div></div>
+                <div class="craft-phone is-front"><div class="craft-screen-m"><img src="uploads/craft-pos-phone.webp" alt="Cashier app on phone: amount keypad with a payment bar"></div></div>
+              </div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">Cashier app · Tablet &amp; mobile</span></figcaption>
+          </figure>
+          <!-- CRAFT 07: Academy Course App in the same screen frame as the other web tiles, static -->
+          <figure class="craft-tile" data-size="md" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#E1E0F7;">
+              <div class="craft-screen is-left"><img src="uploads/craft-chip-module.webp" alt="Academy Course App module page: open-source chip design curriculum with a certificate preview and progress"></div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">PERURI · Academy Course App</span></figcaption>
+          </figure>
+          <!-- CRAFT 08: e-Meterai landing page, captured from e-meterai.inadigital.design. The page scrolls by itself: hero, steps, then the SSCASN card. -->
+          <figure class="craft-tile" data-size="xl" style="margin:0;">
+            <div class="craft-media is-stage" style="--stage:#F6DCE6;">
+              <div class="craft-screen" data-scroll-shot="" data-scroll-stops="0.25,0.5,0.75,1" data-scroll-move="1800" data-scroll-back="2800"><img src="uploads/craft-emeterai.jpg" alt="e-Meterai landing page: hero with a stamped statement letter, three-step guide and the SSCASN preparation card"></div>
+            </div>
+            <figcaption class="craft-cap"><span class="craft-t">PERURI · e-Meterai landing page</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+
+    </main>
+  </div>
+
+  <!-- Spacer: lets the page scroll past its content so the fixed footer underneath is revealed -->
+  <div data-foot-spacer="" aria-hidden="true"></div>
+
+  <!-- REVEAL FOOTER: fixed on the bottom layer; the page lifts off it at the end of the scroll -->
+  <footer id="contact" data-reveal-foot="">
+    <div class="foot-inner">
+      <div class="foot-left">
+        <div class="foot-canvas" aria-hidden="true"></div>
+        <p class="foot-lead">Have a project in mind? Let's talk.</p>
+          <a class="foot-row" href="mailto:maarief.syamsul12@gmail.com">
+            <span class="foot-k">Email</span>
+            <span class="foot-v">maarief.syamsul12@gmail.com</span>
+          </a>
+          <a class="foot-row" href="https://wa.me/6282120132205" target="_blank" rel="noopener">
+            <span class="foot-k">WhatsApp</span>
+            <span class="foot-v">+62 821 2013 2205</span>
+          </a>
+          <a class="foot-row" href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener">
+            <span class="foot-k">LinkedIn</span>
+            <span class="foot-v">linkedin.com/in/syamsularyy</span>
+          </a>
+          <a class="foot-row" href="https://drive.google.com/file/d/1LZfHpbmhwr5f6K6LpSFYZjnFZ4JXe0Xz/view" target="_blank" rel="noopener">
+            <span class="foot-k">Resume</span>
+            <span class="foot-v">View resume<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
+          </a>
+      </div>
+      <div class="foot-right">
+        <div class="foot-name">
+          <p class="foot-title">Syamsul Ma'arief</p>
+          <p class="foot-sub">Product Designer · Jakarta, Indonesia</p>
+        </div>
+        <div class="foot-cols">
+          <nav aria-label="Footer" class="foot-col">
+            <a href="index.html#work">Work</a>
+            <a href="craft.html">Craft</a>
+            <a href="about.html">About</a>
+          </nav>
+          <div class="foot-col foot-col-end">
+            <button type="button" class="foot-theme" data-theme-toggle="" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}">
+              <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path></svg></sc-if>
+              <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"></path></svg></sc-if>
+            </button>
+            <button type="button" class="foot-top" onClick="{{ backToTop }}">Back to top <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5l0 14"></path><path d="M18 11l-6 -6"></path><path d="M6 11l6 -6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>Last update: <time datetime="2026-12-09">09/12/2026</time></span>
+        <span>© 2026 · <abbr title="Syamsul Ma'arief" style="text-decoration:none;">SM</abbr></span>
+      </div>
+    </div>
+  </footer>
+
+  <span id="top" style="position:absolute; top:0;"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light' };
+
+  THEMES = {
+    dark: {
+      '--bg': '#09090A', '--line': 'rgba(255,255,255,0.09)', '--line2': 'rgba(255,255,255,0.06)',
+      '--text': '#EAEAEA', '--muted': '#A1A1A7', '--faint': '#82828A', '--green': '#10B981',
+      '--chip': 'rgba(255,255,255,0.045)', '--panel': '#15151A', '--inv-bg': '#F4F4F2', '--inv-text': '#0c0c0d',
+      '--dock-bg': 'rgba(18,18,20,0.82)', '--grid-line': 'rgba(255,255,255,0.05)',
+      '--c-efishery': '#10B981', '--c-potensiku': '#FFA302', '--c-alem': '#15A9E1', '--on-accent': '#09090A',
+      '--foot-bg': '#F4F4F5', '--foot-text': '#18181B', '--foot-muted': '#52525B', '--foot-line': 'rgba(24,24,27,0.12)', '--foot-dot': 'rgba(24,24,27,0.16)', '--foot-hover': 'rgba(24,24,27,0.04)',
+    },
+    light: {
+      '--bg': '#FFFFFF', '--line': 'rgba(24,24,27,0.12)', '--line2': 'rgba(24,24,27,0.08)',
+      '--text': '#18181B', '--muted': '#4B4B53', '--faint': '#6B6B74', '--green': '#0B7E58',
+      '--chip': 'rgba(24,24,27,0.035)', '--panel': '#F4F4F5', '--inv-bg': '#18181B', '--inv-text': '#FFFFFF',
+      '--dock-bg': 'rgba(255,255,255,0.86)', '--grid-line': 'rgba(24,24,27,0.06)',
+      '--c-efishery': '#0B7E58', '--c-potensiku': '#9A6200', '--c-alem': '#0F779E', '--on-accent': '#FFFFFF',
+      '--foot-bg': '#111113', '--foot-text': '#FAFAFA', '--foot-muted': '#A1A1AA', '--foot-line': 'rgba(255,255,255,0.12)', '--foot-dot': 'rgba(255,255,255,0.14)', '--foot-hover': 'rgba(255,255,255,0.05)',
+    },
+  };
+
+  applyTheme(name) {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const vars = this.THEMES[name] || this.THEMES.light;
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    root.setAttribute('data-theme', name);
+    document.body.style.background = vars['--bg'];
+    try { localStorage.setItem('pf-theme', name); } catch (e) {}
+  }
+
+  componentDidMount() {
+    // Footer sits under the page: when keyboard focus enters it, scroll to the end so it is visible.
+    this._footFocus = () => {
+      const foot = document.querySelector('[data-reveal-foot]');
+      if (foot && getComputedStyle(foot).position === 'fixed') window.scrollTo(0, document.documentElement.scrollHeight);
+    };
+    const footEl = document.querySelector('[data-reveal-foot]');
+    if (footEl) footEl.addEventListener('focusin', this._footFocus);
+    let saved = 'light';
+    try { saved = localStorage.getItem('pf-theme') || 'light'; } catch (e) {}
+    this.applyTheme(saved);
+    if (saved !== this.state.theme) this.setState({ theme: saved });
+
+  }
+
+  componentWillUnmount() {
+  }
+
+  renderVals() {
+    return {
+      isDark: this.state.theme === 'dark',
+      isLight: this.state.theme === 'light',
+      themeLabel: this.state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      backToTop: () => {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        const first = document.querySelector('[data-craft-head] a');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 600);
+      },
+      toggleTheme: () => {
+        const next = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

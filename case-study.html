@@ -168,7 +168,7 @@
   }
   @media (min-width:981px) and (max-height:860px){
     [data-side] h1{font-size:clamp(1.6rem,2.2vw,2.1rem) !important; margin-bottom:12px !important;}
-    [data-side] a[aria-label="Back to all work"]{margin-bottom:22px !important;}
+    [data-side-top]{margin-bottom:22px !important;}
     #toc a{padding:5px 0 !important;}
     [data-side-inner]>div:last-child{padding-top:28px !important;}
   }
@@ -193,6 +193,55 @@
   .qn-role{font-size:0.82rem; color:rgba(0,0,0,0.62);}
   .qn-role::before{content:"· "; }
   @media (max-width:700px){ [data-quote-board]{transform:none; padding:4px 20px;} }
+  /* Focus mode: hides the sidebar and the canvas so only the story is left, in one centred column. */
+  .focus-btn{all:unset; box-sizing:border-box; cursor:pointer; position:relative; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); color:var(--text); transition:border-color .2s ease;}
+  .focus-btn .fb-tip{position:absolute; top:50%; right:calc(100% + 10px); transform:translate(4px,-50%); white-space:nowrap; pointer-events:none; opacity:0; padding:5px 9px; border-radius:7px; background:var(--inv-bg); color:var(--inv-text); font-size:0.76rem; font-weight:500; transition:opacity .15s ease, transform .15s ease;}
+  .focus-btn:hover .fb-tip, .focus-btn:focus-visible .fb-tip{opacity:1; transform:translate(0,-50%);}
+  .focus-btn .fb-tip kbd{font:inherit; opacity:.6; margin-left:6px;}
+  .focus-btn:hover{border-color:var(--muted);}
+  .focus-btn:focus-visible, .focus-dock button:focus-visible, .focus-pop a:focus-visible{outline:2px solid var(--text); outline-offset:3px;}
+  .focus-progress, .focus-dock{display:none;}
+  html[data-focus] .focus-progress{display:block; position:fixed; top:0; left:0; right:0; height:3px; z-index:60; pointer-events:none;}
+  .focus-progress span{display:block; height:100%; background:var(--green); transform-origin:0 50%; transform:scaleX(var(--p,0));}
+  html[data-focus] .focus-dock{display:flex; position:fixed; left:50%; bottom:22px; z-index:60; transform:translateX(-50%); align-items:center; gap:4px; padding:5px; border-radius:100px; background:var(--dock-bg); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,0.10); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:opacity .25s ease, transform .25s ease; max-width:calc(100vw - 32px);}
+  html[data-focus][data-focus-end] .focus-dock, html[data-focus][data-lb] .focus-dock, html[data-focus][data-lb] .focus-progress{opacity:0; pointer-events:none; transform:translate(-50%,12px);}
+  .focus-dock button{all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:10px; height:38px; border-radius:100px; color:var(--text); font-size:0.86rem; transition:background .2s ease;}
+  .focus-dock button:hover{background:var(--chip);}
+  .focus-dock .fd-toc{padding:0 12px 0 14px; min-width:0;}
+  .focus-dock .fd-num{font-variant-numeric:tabular-nums; font-weight:600; font-size:0.8rem; color:var(--green); flex:none;}
+  .focus-dock .fd-title{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30ch; min-width:0;}
+  .focus-dock .fd-toc svg{flex:none; color:var(--faint); transition:transform .2s ease;}
+  .focus-dock .fd-toc[aria-expanded="true"] svg{transform:rotate(180deg);}
+  .focus-dock .fd-sep{width:1px; height:20px; background:var(--line); flex:none;}
+  .focus-dock .fd-exit{width:38px; justify-content:center; color:var(--muted); flex:none;}
+  .focus-pop{position:absolute; left:50%; bottom:calc(100% + 10px); transform:translateX(-50%); width:min(340px, calc(100vw - 32px)); padding:8px; border-radius:16px; background:var(--bg); border:1px solid var(--line); box-shadow:0 18px 40px rgba(0,0,0,0.14);}
+  .focus-pop{display:none;}
+  html[data-focus-pop] .focus-pop{display:block;}
+  .focus-pop a{display:flex; gap:12px; align-items:baseline; padding:9px 12px; border-radius:10px; font-size:0.9rem; color:var(--muted);}
+  .focus-pop a:hover{background:var(--chip); color:var(--text);}
+  .focus-pop a[aria-current]{color:var(--text); font-weight:600;}
+  .focus-pop a span:first-child{font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:500; color:var(--faint); flex:none;}
+  .focus-pop a[aria-current] span:first-child{color:var(--green);}
+  .focus-pop p{margin:4px 12px 8px; font-size:0.76rem; color:var(--faint);}
+  html[data-focus] #root{background:var(--bg) !important; background-image:none !important;}
+  html[data-focus] [data-side]{display:none !important;}
+  html[data-focus] [data-frame]{grid-template-columns:minmax(0,1fr) !important; max-width:none !important; border:0 !important; background:var(--bg) !important;}
+  html[data-focus] [data-frame]::before, html[data-focus] [data-frame]::after{display:none !important;}
+  html[data-focus] main>[data-sec]{max-width:860px !important; margin-left:auto !important; margin-right:auto !important;}
+  html[data-focus] main [data-sec-h]::before{display:none !important;}
+  html[data-focus] main{padding-bottom:64px !important;}
+  html[data-focus] [data-board]{display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 20px; min-height:0 !important; height:auto !important; padding:8px 4px;}
+  html[data-focus] [data-drag-hint]{display:none !important;}
+  html[data-focus] [data-sticky]{position:relative !important; left:auto !important; top:auto !important; width:auto !important;}
+  html[data-focus-swap] main{opacity:0;}
+  main{transition:opacity .18s ease;}
+  @media (max-width:600px){
+    html[data-focus] .focus-dock{bottom:14px;}
+    .focus-dock .fd-title{max-width:18ch;}
+    html[data-focus] [data-board]{grid-template-columns:minmax(0,1fr);}
+  }
+  @media (hover:none){ .focus-btn .fb-tip{display:none;} }
+  @media (prefers-reduced-motion: reduce){ main, .focus-dock, .focus-dock svg{transition:none !important;} }
 </style>
 </helmet>
 
@@ -205,7 +254,10 @@
     <aside data-side="" style="position:sticky; top:0; align-self:start; height:100vh; padding:30px 32px;">
       <div data-side-inner="" style="display:flex; flex-direction:column; height:100%; min-height:560px;">
         <div>
-          <a href="index.html#work" aria-label="Back to all work" style="width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:transparent; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); margin-bottom:36px; transition:border-color .2s ease;" style-hover="border-color:var(--muted)">←</a>
+          <div data-side-top="" style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:36px;">
+            <a href="index.html#work" aria-label="Back to all work" style="width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:transparent; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); transition:border-color .2s ease;" style-hover="border-color:var(--muted)">←</a>
+            <button type="button" class="focus-btn" data-focus-toggle="" aria-pressed="false" aria-label="Focus mode" aria-keyshortcuts="F"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="fb-tip" aria-hidden="true">Focus mode<kbd>F</kbd></span></button>
+          </div>
           <div style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.78rem; letter-spacing:0.02em; color:var(--faint); margin-bottom:18px;">Case study</div>
           <h1 style="font-size:clamp(1.9rem,2.6vw,2.5rem); overflow-wrap:break-word; font-weight:600; line-height:1.06; letter-spacing:-0.025em; margin:0 0 18px; color:var(--text); text-wrap:balance;">eFishery: Warehouse &amp; Transport Management</h1>
           <p style="font-size:1rem; line-height:1.6; color:var(--muted); margin:0; max-width:42ch;">One system for eFishery's warehouse and transport teams, replacing spreadsheets and Slack recaps.</p>
@@ -296,7 +348,7 @@
             <p style="margin:0; font-family:'Patrick Hand',cursive; font-size:1.32rem; line-height:1.28; color:#1a1a1a;">Disconnected driver and ops communication caused delays and errors.</p>
           </div>
         </div>
-        <p style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.76rem; color:var(--faint); margin:0 0 4px; display:flex; align-items:center; gap:7px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9l3 3l-3 3"></path><path d="M15 12h6"></path><path d="M6 9l-3 3l3 3"></path><path d="M3 12h6"></path><path d="M9 18l3 3l3 -3"></path><path d="M12 15v6"></path><path d="M9 6l3 -3l3 3"></path><path d="M12 3v6"></path></svg>Drag the notes around</p>
+        <p data-drag-hint="" style="font-variant-numeric:tabular-nums; font-weight:500; font-size:0.76rem; color:var(--faint); margin:0 0 4px; display:flex; align-items:center; gap:7px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9l3 3l-3 3"></path><path d="M15 12h6"></path><path d="M6 9l-3 3l3 3"></path><path d="M3 12h6"></path><path d="M9 18l3 3l3 -3"></path><path d="M12 15v6"></path><path d="M9 6l3 -3l3 3"></path><path d="M12 3v6"></path></svg>Drag the notes around</p>
 
         <div style="margin-top:48px;">
           <div data-2col="" style="display:grid; grid-template-columns:1fr 1fr; gap:24px; justify-items:center; align-items:start;">
@@ -557,6 +609,18 @@
     </main>
   </div>
 
+  <!-- FOCUS MODE: reading progress and a small dock with the section list and an exit -->
+  <div class="focus-progress" aria-hidden="true"><span></span></div>
+  <div class="focus-dock" data-focus-dock="" role="region" aria-label="Focus mode">
+    <div class="focus-pop" id="focus-pop">
+      <p>Jump to a section</p>
+      <nav aria-label="Sections" data-focus-list=""></nav>
+    </div>
+    <button type="button" class="fd-toc" aria-expanded="false" aria-controls="focus-pop"><span class="fd-num">01 / 07</span><span class="fd-title">The context</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <span class="fd-sep" aria-hidden="true"></span>
+    <button type="button" class="fd-exit" aria-label="Exit focus mode (Esc)" title="Exit focus mode (Esc)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+
   <!-- BOTTOM NAV removed for case study -->
 
   <!-- Spacer: lets the page scroll past its content so the fixed footer underneath is revealed -->
@@ -593,6 +657,7 @@
         <div class="foot-cols">
           <nav aria-label="Footer" class="foot-col">
             <a href="index.html#work">Work</a>
+            <a href="craft.html">Craft</a>
             <a href="about.html">About</a>
           </nav>
           <div class="foot-col foot-col-end">
@@ -605,7 +670,7 @@
         </div>
       </div>
       <div class="foot-bar">
-        <span>Last update: <time datetime="2026-12-01">01/12/2026</time></span>
+        <span>Last update: <time datetime="2026-12-09">09/12/2026</time></span>
         <span>© 2026 · <abbr title="Syamsul Ma'arief" style="text-decoration:none;">SM</abbr></span>
       </div>
     </div>
@@ -652,11 +717,13 @@ class Component extends DCLogic {
   openLb(key) {
     this._lbReturn = document.activeElement;
     this.setState({ lightbox: key });
+    document.documentElement.setAttribute('data-lb', '');
     setTimeout(() => { const b = document.querySelector('[data-lb-close]'); if (b) b.focus(); }, 30);
   }
 
   closeLb() {
     this.setState({ lightbox: null });
+    document.documentElement.removeAttribute('data-lb');
     const back = this._lbReturn; this._lbReturn = null;
     setTimeout(() => { if (back && back.focus) back.focus(); }, 30);
   }
@@ -685,6 +752,7 @@ class Component extends DCLogic {
         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
     };
+    this._highlight = (key) => { this.focusSection(key); };
 
     const scrollTop = () => window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
 
@@ -697,7 +765,8 @@ class Component extends DCLogic {
       }
       const doc = document.documentElement;
       if ((window.innerHeight + scrollTop()) >= (doc.scrollHeight - 4)) key = order[order.length - 1];
-      if (key !== active) { active = key; highlight(key); }
+      if (key !== active) { active = key; highlight(key); this._highlight(key); }
+      this.focusProgress();
     };
 
     this._scroll = () => {
@@ -711,8 +780,125 @@ class Component extends DCLogic {
 
     this.initStickies();
 
-    this._onKey = (e) => { if (e.key === 'Escape' && this.state.lightbox) this.closeLb(); };
+    this.initFocus();
+
+    this._onKey = (e) => {
+      if (e.key === 'Escape' && this.state.lightbox) { this.closeLb(); return; }
+      if (e.key === 'Escape' && this._popOpen) { this.focusPop(false, true); return; }
+      if (e.key === 'Escape' && this.isFocus()) { this.setFocus(false); return; }
+      const t = e.target;
+      const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+      if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !typing && !this.state.lightbox) {
+        e.preventDefault(); this.setFocus(!this.isFocus());
+      }
+    };
     window.addEventListener('keydown', this._onKey);
+  }
+
+  isFocus() { return document.documentElement.hasAttribute('data-focus'); }
+
+  initFocus() {
+    const list = document.querySelector('[data-focus-list]');
+    if (list && !list.children.length) {
+      document.querySelectorAll('#toc [data-toc]').forEach((a) => {
+        const spans = a.querySelectorAll('span');
+        const link = document.createElement('a');
+        link.href = a.getAttribute('href');
+        link.setAttribute('data-ftoc', a.getAttribute('data-toc'));
+        link.innerHTML = '<span></span><span></span>';
+        link.children[0].textContent = spans[0] ? spans[0].textContent : '';
+        link.children[1].textContent = spans[1] ? spans[1].textContent : '';
+        link.addEventListener('click', () => this.focusPop(false));
+        list.appendChild(link);
+      });
+    }
+    this._ftBtn = document.querySelector('[data-focus-toggle]');
+    this._ftToc = document.querySelector('.focus-dock .fd-toc');
+    this._ftExit = document.querySelector('.focus-dock .fd-exit');
+    this._ftPop = document.getElementById('focus-pop');
+    this._ftBar = document.querySelector('.focus-progress span');
+    this._onFtBtn = () => this.setFocus(!this.isFocus());
+    this._onFtToc = () => this.focusPop(!this._popOpen);
+    this._onFtExit = () => this.setFocus(false);
+    this._onFtDoc = (e) => { if (this._popOpen && !e.target.closest('[data-focus-dock]')) this.focusPop(false); };
+    if (this._ftBtn) this._ftBtn.addEventListener('click', this._onFtBtn);
+    if (this._ftToc) this._ftToc.addEventListener('click', this._onFtToc);
+    if (this._ftExit) this._ftExit.addEventListener('click', this._onFtExit);
+    document.addEventListener('pointerdown', this._onFtDoc);
+    let saved = false;
+    try { saved = localStorage.getItem('pf-focus') === '1'; } catch (e) {}
+    if (saved) this.setFocus(true, { instant: true });
+  }
+
+  // Keep the paragraph the reader is on at the same spot on screen when the layout changes.
+  anchorBlock() {
+    const blocks = document.querySelectorAll('main [data-sec] > *, main [data-sec] p, main [data-sec] figure');
+    for (const el of blocks) {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.bottom > 80) return { el, top: r.top };
+    }
+    return null;
+  }
+
+  setFocus(on, opts) {
+    const html = document.documentElement;
+    const instant = (opts && opts.instant) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const apply = () => {
+      const a = window.scrollY > 40 ? this.anchorBlock() : null;
+      if (on) html.setAttribute('data-focus', ''); else html.removeAttribute('data-focus');
+      if (a) window.scrollTo({ top: window.scrollY + a.el.getBoundingClientRect().top - a.top, behavior: 'instant' });
+      if (!on) this.focusPop(false);
+      if (this._ftBtn) this._ftBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      try { localStorage.setItem('pf-focus', on ? '1' : '0'); } catch (e) {}
+      this.focusProgress();
+      if (opts && opts.instant) return;
+      // Move keyboard focus to the control that is still visible.
+      const next = on ? this._ftToc : this._ftBtn;
+      if (next && document.activeElement && document.activeElement !== document.body) next.focus({ preventScroll: true });
+    };
+    if (instant) { apply(); return; }
+    html.setAttribute('data-focus-swap', '');
+    clearTimeout(this._swapT);
+    this._swapT = setTimeout(() => { apply(); requestAnimationFrame(() => html.removeAttribute('data-focus-swap')); }, 180);
+  }
+
+  focusPop(open, refocus) {
+    this._popOpen = !!open;
+    if (open) document.documentElement.setAttribute('data-focus-pop', ''); else document.documentElement.removeAttribute('data-focus-pop');
+    if (this._ftToc) this._ftToc.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      const cur = this._ftPop && (this._ftPop.querySelector('a[aria-current]') || this._ftPop.querySelector('a'));
+      if (cur) cur.focus();
+    } else if (refocus && this._ftToc) this._ftToc.focus();
+  }
+
+  focusSection(key) {
+    const links = document.querySelectorAll('[data-focus-list] a');
+    let idx = 0;
+    links.forEach((l, i) => {
+      const on = l.getAttribute('data-ftoc') === key;
+      if (on) { idx = i; l.setAttribute('aria-current', 'true'); } else l.removeAttribute('aria-current');
+    });
+    const num = document.querySelector('.focus-dock .fd-num');
+    const title = document.querySelector('.focus-dock .fd-title');
+    const cur = links[idx];
+    if (num) num.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(links.length).padStart(2, '0');
+    if (title && cur) title.textContent = cur.children[1].textContent;
+    if (this._ftToc && cur) this._ftToc.setAttribute('aria-label', 'Section ' + (idx + 1) + ' of ' + links.length + ': ' + cur.children[1].textContent + '. Show all sections');
+  }
+
+  focusProgress() {
+    if (!this.isFocus()) return;
+    const main = document.querySelector('main');
+    if (!main) return;
+    const r = main.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const total = r.height - vh;
+    const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    if (this._ftBar) this._ftBar.style.setProperty('--p', p.toFixed(4));
+    // Step the dock aside once the footer comes into view.
+    if (r.bottom < vh * 0.75) document.documentElement.setAttribute('data-focus-end', '');
+    else document.documentElement.removeAttribute('data-focus-end');
   }
 
   initStickies() {
@@ -783,6 +969,11 @@ class Component extends DCLogic {
     document.removeEventListener('scroll', this._scroll, { capture: true });
     if (this._stickyCleanup) this._stickyCleanup.forEach((fn) => fn());
     window.removeEventListener('keydown', this._onKey);
+    if (this._ftBtn) this._ftBtn.removeEventListener('click', this._onFtBtn);
+    if (this._ftToc) this._ftToc.removeEventListener('click', this._onFtToc);
+    if (this._ftExit) this._ftExit.removeEventListener('click', this._onFtExit);
+    document.removeEventListener('pointerdown', this._onFtDoc);
+    clearTimeout(this._swapT);
   }
 
   renderVals() {
