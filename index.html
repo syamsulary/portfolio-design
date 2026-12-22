@@ -33,8 +33,8 @@
   @media (prefers-reduced-motion: reduce){.hl{transition:none;}}
   /* project thumbnails: gradient backdrop behind the device mockups.
      The original covers have a flat colour baked in. eFishery's image is clipped
-     to its frame (measured from the 1440x800 source); Potensiku and AlemHealth
-     use *-cut.png copies with the edge-connected background keyed to transparent. */
+     to its frame (measured from the 1440x800 source); Potensiku
+     uses a *-cut.png copy with the edge-connected background keyed to transparent. */
   /* soft, low-contrast frame so the gradient thumbnails melt into the page */
   [data-theme="light"]{--thumb-line:rgba(24,24,27,.06); --thumb-line-hover:rgba(24,24,27,.16);}
   [data-theme="dark"]{--thumb-line:rgba(255,255,255,.06); --thumb-line-hover:rgba(255,255,255,.18);}
@@ -43,8 +43,11 @@
   /* fine film grain over the gradient so it reads less digital-smooth */
   [data-thumb]::before{content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:160px 160px; opacity:.55; mix-blend-mode:soft-light;}
   [data-thumb] .thumb-shot{position:relative; z-index:1;}
+  [data-thumb="emeterai"]{background:radial-gradient(70% 90% at 85% 0%, rgba(255,232,243,.4) 0%, rgba(255,232,243,0) 62%), radial-gradient(65% 75% at 0% 100%, rgba(157,23,87,.3) 0%, rgba(157,23,87,0) 70%), linear-gradient(160deg, #F9B9D6 0%, #EE8DB8 50%, #D9609A 100%); --shot-shadow:rgba(112,16,62,.22);}
+  [data-thumb="emeterai"] .thumb-shot{padding:7% 7% 0;}
+  [data-thumb="emeterai"] .thumb-shot img{border-radius:1.56cqw 1.56cqw 0 0;}
   [data-thumb="potensiku"]{background:radial-gradient(70% 90% at 85% 0%, rgba(255,243,214,.35) 0%, rgba(255,243,214,0) 62%), radial-gradient(65% 75% at 0% 100%, rgba(217,119,6,.35) 0%, rgba(217,119,6,0) 70%), linear-gradient(160deg, #FFD27A 0%, #FFBA3B 50%, #F49B00 100%); --shot-shadow:rgba(120,53,15,.22);}
-  [data-thumb="alemhealth"]{background:radial-gradient(70% 90% at 85% 0%, rgba(224,246,255,.35) 0%, rgba(224,246,255,0) 62%), radial-gradient(65% 75% at 0% 100%, rgba(3,105,161,.35) 0%, rgba(3,105,161,0) 70%), linear-gradient(160deg, #8FD6F2 0%, #4CBDEA 50%, #1597CF 100%); --shot-shadow:rgba(7,61,98,.22);}
+  [data-thumb="post"]{background:radial-gradient(70% 90% at 85% 0%, rgba(224,234,255,.35) 0%, rgba(224,234,255,0) 62%), radial-gradient(65% 75% at 0% 100%, rgba(30,64,175,.35) 0%, rgba(30,64,175,0) 70%), linear-gradient(160deg, #A9C3FF 0%, #7098FA 50%, #4674EC 100%);}
   [data-thumb]{position:relative;}
   [data-thumb] .thumb-shot{display:block; width:100%; height:100%; filter:drop-shadow(0 16px 28px var(--shot-shadow, rgba(6,78,59,.2)));}
   [data-thumb="efishery"] .thumb-shot img{clip-path:inset(17.95% 2.6% 0 2.6% round 1.56cqw 1.56cqw 0 0);}
@@ -220,6 +223,13 @@
   .craft-phone.is-b{left:calc(5cqw + var(--u) * 46.4); top:20%;}
   .craft-tile:hover .craft-phone.is-a{transform:translateY(calc(var(--u) * -1.2));}
   .craft-tile:hover .craft-phone.is-b{transform:translateY(calc(var(--u) * -0.6));}
+  /* POST thumbnail in Selected work: the tablet + phone pair from craft.html, on the gradient */
+  .craft-tablet{--t:0.62cqw; position:absolute; left:10.8cqw; top:max(10%, calc(50% - 24cqw)); width:calc(var(--t) * 100); aspect-ratio:1600/1199; box-sizing:content-box; padding:calc(var(--t) * 1.7); border-radius:calc(var(--t) * 3.9); background:#0E0F11; box-shadow:0 0 0 calc(var(--t) * 0.25) rgba(255,255,255,.14) inset, 0 calc(var(--t) * 3) calc(var(--t) * 8) rgba(8,30,60,.26), 0 calc(var(--t) * 0.6) calc(var(--t) * 1.6) rgba(8,30,60,.16); transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .craft-tablet::after{content:""; position:absolute; left:50%; top:calc(var(--t) * 0.55); width:calc(var(--t) * 0.6); height:calc(var(--t) * 0.6); margin-left:calc(var(--t) * -0.3); border-radius:50%; background:#2A2C30;}
+  .craft-tablet .craft-screen-m{position:relative; width:100%; height:100%; border-radius:calc(var(--t) * 2.2); overflow:hidden; background:#FFFFFF;}
+  .craft-phone.is-front{--u:calc(19cqw / 42); left:68.8cqw; top:calc(max(10%, calc(50% - 24cqw)) + 7.3cqw); z-index:1;}
+  [data-thumb="post"] .craft-devices{z-index:1;}
+  [data-thumb="post"] .craft-devices img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top;}
   .craft-phone.is-solo{width:calc(var(--u) * 46); left:calc(50% - var(--u) * 24.4); top:9%;}
   .craft-tile:hover .craft-phone.is-solo{transform:translateY(calc(var(--u) * -1));}
   /* Long screenshots start at their real height, top-aligned, so nothing jumps when showcase.js takes over */
@@ -264,7 +274,7 @@
 </style>
 </helmet>
 
-<div id="root" data-theme="light" style="--bg:#FFFFFF; --line:rgba(24,24,27,0.12); --line2:rgba(24,24,27,0.08); --text:#18181B; --muted:#4B4B53; --faint:#6B6B74; --green:#0B7E58; --chip:rgba(24,24,27,0.035); --panel:#F4F4F5; --inv-bg:#18181B; --inv-text:#FFFFFF; --dock-bg:rgba(255,255,255,0.86); --grid-line:rgba(24,24,27,0.06); --card-glass:rgba(255,255,255,0.78); --dock-surface:rgba(24,24,27,0.92); --dock-text:#FFFFFF; --dock-muted:#A1A1AA; --dock-pill:rgba(255,255,255,0.14); --c-efishery:#0B7E58; --c-potensiku:#9A6200; --c-alem:#0F779E; --on-accent:#FFFFFF; --foot-bg:#111113; --foot-text:#FAFAFA; --foot-muted:#A1A1AA; --foot-line:rgba(255,255,255,0.12); --foot-dot:rgba(255,255,255,0.14); --foot-hover:rgba(255,255,255,0.05); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
+<div id="root" data-theme="light" style="--bg:#FFFFFF; --line:rgba(24,24,27,0.12); --line2:rgba(24,24,27,0.08); --text:#18181B; --muted:#4B4B53; --faint:#6B6B74; --green:#0B7E58; --chip:rgba(24,24,27,0.035); --panel:#F4F4F5; --inv-bg:#18181B; --inv-text:#FFFFFF; --dock-bg:rgba(255,255,255,0.86); --grid-line:rgba(24,24,27,0.06); --card-glass:rgba(255,255,255,0.78); --dock-surface:rgba(24,24,27,0.92); --dock-text:#FFFFFF; --dock-muted:#A1A1AA; --dock-pill:rgba(255,255,255,0.14); --c-efishery:#0B7E58; --c-potensiku:#9A6200; --c-post:#2F5BD0; --on-accent:#FFFFFF; --foot-bg:#111113; --foot-text:#FAFAFA; --foot-muted:#A1A1AA; --foot-line:rgba(255,255,255,0.12); --foot-dot:rgba(255,255,255,0.14); --foot-hover:rgba(255,255,255,0.05); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
 
 
   <div data-layout="" data-frame="" style="position:relative; z-index:1; display:grid; grid-template-columns:340px 1fr; gap:0; max-width:1220px; margin:0 auto; padding:0; border-left:1px solid var(--line); border-right:1px solid var(--line); background:linear-gradient(var(--line),var(--line)) 340px 0 / 1px 100% no-repeat; min-height:100vh;">
@@ -325,6 +335,22 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:34px;">
+          <!-- 00 Design with AI agents -->
+          <a href="ai-agents.html" style="display:block;">
+            <div data-thumb="emeterai" style="position:relative; aspect-ratio:16/10; border-radius:14px; overflow:hidden; border:1px solid var(--thumb-line); transition:border-color .25s ease;" style-hover="border-color:var(--thumb-line-hover)">
+              <span class="thumb-shot"><img src="uploads/cs-emeterai-home.webp" alt="e-Meterai homepage: a headline about stamping documents beside a sample letter with a digital stamp" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;"></span>
+            </div>
+            <div style="margin-top:16px;">
+              <div>
+                <div data-worktitle="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
+                  <span style="font-size:1.12rem; font-weight:600; letter-spacing:-0.01em; flex:1; min-width:0;">Designing a Public Service with AI Agents</span>
+                </div>
+                <p style="font-size:0.9rem; color:var(--muted); margin:8px 0 0; max-width:64ch; line-height:1.55;">How my workflow moved from making screens to directing agents, told through <span style="white-space:nowrap;">e-Meterai</span>, Indonesia’s digital stamp service.</p>
+                <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:var(--inv-bg); color:var(--inv-text); padding:10px 20px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.88">Read case study</span>
+              </div>
+            </div>
+          </a>
+
           <!-- 01 eFishery -->
           <a href="case-study.html" style="display:block;">
             <div data-thumb="efishery" style="position:relative; aspect-ratio:16/10; border-radius:14px; overflow:hidden; border:1px solid var(--thumb-line); transition:border-color .25s ease;" style-hover="border-color:var(--thumb-line-hover)">
@@ -352,22 +378,23 @@
                   <span style="font-size:0.98rem; font-weight:500; min-width:0;">Potensiku: Personality &amp; Talent Assessment</span>
                 </div>
                 <p style="font-size:0.86rem; color:var(--faint); margin:7px 0 0; max-width:64ch; line-height:1.55;">Co-initiated the product and led its design for Indonesian students, built on MBTI, RIASEC, and multiple intelligences.</p>
-                <dl data-metrics="" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0 0; padding:12px 0 0; border-top:1px solid var(--line);"><div style="min-width:0;"><dt style="font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:var(--c-potensiku);">500k+</dt><dd style="margin:2px 0 0; font-size:0.78rem; line-height:1.4; color:var(--muted);">downloads</dd></div><div style="min-width:0;"><dt style="font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:var(--c-potensiku);">4.8★</dt><dd style="margin:2px 0 0; font-size:0.78rem; line-height:1.4; color:var(--muted);">app rating</dd></div></dl>
+                <dl data-metrics="" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0 0; padding:12px 0 0; border-top:1px solid var(--line);"><div style="min-width:0;"><dt style="font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:var(--c-potensiku);">~15,000</dt><dd style="margin:2px 0 0; font-size:0.78rem; line-height:1.4; color:var(--muted);">active users</dd></div><div style="min-width:0;"><dt style="font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:var(--c-potensiku);">10,000+</dt><dd style="margin:2px 0 0; font-size:0.78rem; line-height:1.4; color:var(--muted);">Play Store reviews</dd></div></dl>
                 <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:16px; border:1px solid var(--line); color:var(--text); padding:9px 18px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:border-color .25s ease;" style-hover="border-color:var(--muted)">View on Google Play <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
               </div>
             </div>
           </a>
 
-          <!-- 03 AlemHealth -->
-          <a style="display:block; min-width:0;" href="https://www.alemhealth.com/" target="_blank" rel="noopener">
-            <div data-thumb="alemhealth" style="width:100%; aspect-ratio:16/10; border:1px solid var(--thumb-line); border-radius:14px; overflow:hidden; transition:border-color .25s ease;" style-hover="border-color:var(--thumb-line-hover)"><span class="thumb-shot"><img src="uploads/alemhealth-cover-cut.png" alt="AlemHealth: patient radiology dashboard, web and mobile" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;"></span></div>
+          <!-- 03 POST -->
+          <a style="display:block; min-width:0;" href="https://play.google.com/store/apps/details?id=app.post.android" target="_blank" rel="noopener">
+            <div data-thumb="post" style="width:100%; aspect-ratio:16/10; border:1px solid var(--thumb-line); border-radius:14px; overflow:hidden; transition:border-color .25s ease;" style-hover="border-color:var(--thumb-line-hover)"><div class="craft-devices"><div class="craft-tablet"><div class="craft-screen-m"><img src="uploads/craft-pos-tablet.webp" alt="POST on tablet: keypad beside the checkout list with order notes, quantities and payment"></div></div><div class="craft-phone is-front"><div class="craft-screen-m"><img src="uploads/craft-pos-phone.webp" alt="POST on phone: amount keypad with a payment bar"></div></div></div></div>
             <div style="margin-top:16px;">
               <div>
                 <div style="display:flex; flex-direction:column; gap:3px;">
-                  <span style="font-size:0.98rem; font-weight:500; min-width:0;">AlemHealth: AI-assisted Radiology Workflows</span>
+                  <span style="font-size:0.98rem; font-weight:500; min-width:0;">POST: Cashier &amp; QRIS Payments</span>
                 </div>
-                <p style="font-size:0.86rem; color:var(--faint); margin:7px 0 0; max-width:64ch; line-height:1.55;">Designed reporting, onboarding, and device-integration flows for radiologists, tested with users.</p>
-                <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:16px; border:1px solid var(--line); color:var(--text); padding:9px 18px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:border-color .25s ease;" style-hover="border-color:var(--muted)">Visit site <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
+                <p style="font-size:0.86rem; color:var(--faint); margin:7px 0 0; max-width:64ch; line-height:1.55;">Own end-to-end design for key features of a cashier app that takes QRIS payments, works offline, and runs multiple outlets.</p>
+                <dl data-metrics="" style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0 0; padding:12px 0 0; border-top:1px solid var(--line);"><div style="min-width:0;"><dt style="font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:var(--c-post);">2,000+</dt><dd style="margin:2px 0 0; font-size:0.78rem; line-height:1.4; color:var(--muted);">brands</dd></div><div style="min-width:0;"><dt style="font-size:1.15rem; font-weight:600; letter-spacing:-0.02em; color:var(--c-post);">8,000+</dt><dd style="margin:2px 0 0; font-size:0.78rem; line-height:1.4; color:var(--muted);">outlets</dd></div></dl>
+                <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:16px; border:1px solid var(--line); color:var(--text); padding:9px 18px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:border-color .25s ease;" style-hover="border-color:var(--muted)">View on Google Play <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-0.125em; flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
               </div>
             </div>
           </a>
@@ -396,7 +423,7 @@
                 <div class="craft-phone is-b"><div class="craft-screen-m"><img src="uploads/craft-radiology-reports.png" alt="My Reports: filtered list of scans with status and quick actions"></div></div>
               </div>
             </div>
-            <figcaption class="craft-cap"><span class="craft-t">Radiology app · Home &amp; reports</span></figcaption>
+            <figcaption class="craft-cap"><span class="craft-t">AlemHealth · Home &amp; reports</span></figcaption>
           </figure>
           <!-- CRAFT 03: hiking app home. One phone; the long screenshot scrolls by itself (showcase.js, data-scroll-shot). -->
           <figure class="craft-tile" data-size="sm" style="margin:0;">
@@ -536,7 +563,7 @@ class Component extends DCLogic {
       '--chip': 'rgba(255,255,255,0.045)', '--panel': '#15151A', '--inv-bg': '#F4F4F2', '--inv-text': '#0c0c0d',
       '--dock-bg': 'rgba(18,18,20,0.82)', '--grid-line': 'rgba(255,255,255,0.05)', '--card-glass': 'rgba(20,21,22,0.86)',
       '--dock-surface': 'rgba(244,242,236,0.92)', '--dock-text': '#1A1814', '--dock-muted': '#6A6458', '--dock-pill': 'rgba(20,18,14,0.1)',
-      '--c-efishery': '#10B981', '--c-potensiku': '#FFA302', '--c-alem': '#15A9E1', '--on-accent': '#09090A',
+      '--c-efishery': '#10B981', '--c-potensiku': '#FFA302', '--c-post': '#7CA2FF', '--on-accent': '#09090A',
       '--foot-bg': '#F4F4F5', '--foot-text': '#18181B', '--foot-muted': '#52525B', '--foot-line': 'rgba(24,24,27,0.12)', '--foot-dot': 'rgba(24,24,27,0.16)', '--foot-hover': 'rgba(24,24,27,0.04)',
     },
     light: {
@@ -545,7 +572,7 @@ class Component extends DCLogic {
       '--chip': 'rgba(24,24,27,0.035)', '--panel': '#F4F4F5', '--inv-bg': '#18181B', '--inv-text': '#FFFFFF',
       '--dock-bg': 'rgba(255,255,255,0.86)', '--grid-line': 'rgba(24,24,27,0.06)', '--card-glass': 'rgba(255,255,255,0.78)',
       '--dock-surface': 'rgba(24,24,27,0.92)', '--dock-text': '#FFFFFF', '--dock-muted': '#A1A1AA', '--dock-pill': 'rgba(255,255,255,0.14)',
-      '--c-efishery': '#0B7E58', '--c-potensiku': '#9A6200', '--c-alem': '#0F779E', '--on-accent': '#FFFFFF',
+      '--c-efishery': '#0B7E58', '--c-potensiku': '#9A6200', '--c-post': '#2F5BD0', '--on-accent': '#FFFFFF',
       '--foot-bg': '#111113', '--foot-text': '#FAFAFA', '--foot-muted': '#A1A1AA', '--foot-line': 'rgba(255,255,255,0.12)', '--foot-dot': 'rgba(255,255,255,0.14)', '--foot-hover': 'rgba(255,255,255,0.05)',
     },
   };

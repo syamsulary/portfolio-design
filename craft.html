@@ -173,16 +173,7 @@
   .craft-tile:hover .craft-phone.is-solo{transform:translateY(calc(var(--u) * -1));}
   /* Long screenshots start at their real height, top-aligned, so nothing jumps when showcase.js takes over */
   .craft-media [data-scroll-shot] img, .craft-media .craft-phone [data-scroll-shot] img{height:auto; object-fit:fill; will-change:transform;}
-  /* Tablet + phone pair, centred as one group (tablet 10.8 to 74.9cqw, phone 68.8 to 89.2cqw): an iPad-like tablet in landscape with the phone in front of its right edge.
-     --t is 1% of the tablet width. Tablet corners follow iPad proportions (small radius, even bezel). */
-  .craft-tablet{--t:0.62cqw; position:absolute; left:10.8cqw; top:max(10%, calc(50% - 24cqw)); width:calc(var(--t) * 100); aspect-ratio:1600/1199; box-sizing:content-box; padding:calc(var(--t) * 1.7); border-radius:calc(var(--t) * 3.9); background:#0E0F11; box-shadow:0 0 0 calc(var(--t) * 0.25) rgba(255,255,255,.14) inset, 0 calc(var(--t) * 3) calc(var(--t) * 8) rgba(8,30,60,.26), 0 calc(var(--t) * 0.6) calc(var(--t) * 1.6) rgba(8,30,60,.16); transition:transform .5s cubic-bezier(.22,1,.36,1);}
-  .craft-tablet::after{content:""; position:absolute; left:50%; top:calc(var(--t) * 0.55); width:calc(var(--t) * 0.6); height:calc(var(--t) * 0.6); margin-left:calc(var(--t) * -0.3); border-radius:50%; background:#2A2C30;}
-  .craft-tablet .craft-screen-m{position:relative; width:100%; height:100%; border-radius:calc(var(--t) * 2.2); overflow:hidden; background:#FFFFFF;}
-  .craft-media .craft-tablet img{width:100%; height:100%; object-fit:cover; object-position:center top; transform:none !important; transition:none;}
-  .craft-phone.is-front{--u:calc(19cqw / 42); left:68.8cqw; top:calc(max(10%, calc(50% - 24cqw)) + 7.3cqw); z-index:1;}
-  .craft-tile:hover .craft-tablet{transform:translateY(-0.5cqw);}
-  .craft-tile:hover .craft-phone.is-front{transform:translateY(-1.1cqw);}
-  @media (prefers-reduced-motion: reduce){ .craft-phone, .craft-tablet{transition:none;} .craft-tile:hover .craft-tablet{transform:none;} .craft-tile:hover .craft-phone{transform:none;} }
+  @media (prefers-reduced-motion: reduce){ .craft-phone{transition:none;} .craft-tile:hover .craft-phone{transform:none;} }
   /* Caption sits inside the shot and only shows on hover or keyboard focus, so the work gets the space */
   .craft-cap{position:absolute; left:1px; right:1px; bottom:1px; margin:0; display:flex; flex-direction:column; gap:3px; padding:36px 18px 15px; border-radius:0 0 13px 13px; background:linear-gradient(to top, rgba(9,9,10,.8) 0%, rgba(9,9,10,.5) 55%, rgba(9,9,10,0) 100%); opacity:0; transform:translateY(6px); transition:opacity .25s ease, transform .25s ease; pointer-events:none;}
   .craft-tile:hover .craft-cap, .craft-tile:focus-within .craft-cap{opacity:1; transform:none;}
@@ -213,7 +204,6 @@
     .craft-cap{padding:26px 12px 11px;}
     .craft-media{height:auto; aspect-ratio:1/1;}
     .craft-tile[data-size="lg"] .craft-media, .craft-tile[data-size="xl"] .craft-media{height:auto; aspect-ratio:16/10;}
-    .craft-media.is-pos .craft-devices{transform:scale(1.22);}
     .craft-ph span{display:none;}
     .craft-t{font-size:0.86rem;}
     .craft-d{font-size:0.78rem;}
@@ -278,7 +268,7 @@
                 <div class="craft-phone is-b"><div class="craft-screen-m"><img src="uploads/craft-radiology-reports.png" alt="My Reports: filtered list of scans with status and quick actions"></div></div>
               </div>
             </div>
-            <figcaption class="craft-cap"><span class="craft-t">Radiology app · Home &amp; reports</span></figcaption>
+            <figcaption class="craft-cap"><span class="craft-t">AlemHealth · Home &amp; reports</span></figcaption>
           </figure>
           <!-- CRAFT 03: hiking app home. One phone; the long screenshot scrolls by itself (showcase.js, data-scroll-shot). -->
           <figure class="craft-tile" data-size="sm" style="margin:0;">
@@ -309,15 +299,10 @@
             </div>
             <figcaption class="craft-cap"><span class="craft-t">Potensiku · Discover &amp; test result</span></figcaption>
           </figure>
-          <!-- CRAFT 06: cashier app, tablet + phone in one shot -->
+          <!-- CRAFT 06: AlemHealth patient web dashboard (moved from Selected work) -->
           <figure class="craft-tile" data-size="md" style="margin:0;">
-            <div class="craft-media is-stage is-pos" style="--stage:#E7E4DE;">
-              <div class="craft-devices">
-                <div class="craft-tablet"><div class="craft-screen-m"><img src="uploads/craft-pos-tablet.webp" alt="Cashier app on tablet: keypad beside the checkout list with order notes, quantities and payment"></div></div>
-                <div class="craft-phone is-front"><div class="craft-screen-m"><img src="uploads/craft-pos-phone.webp" alt="Cashier app on phone: amount keypad with a payment bar"></div></div>
-              </div>
-            </div>
-            <figcaption class="craft-cap"><span class="craft-t">Cashier app · Tablet &amp; mobile</span></figcaption>
+            <div class="craft-media is-stage" style="--stage:#CFE8F5;"><div class="craft-screen is-left"><img src="uploads/craft-alemhealth-web.webp" alt="AlemHealth patient dashboard: reports, radiology studies and upcoming appointments"></div></div>
+            <figcaption class="craft-cap"><span class="craft-t">AlemHealth · Patient dashboard</span></figcaption>
           </figure>
           <!-- CRAFT 07: Academy Course App in the same screen frame as the other web tiles, static -->
           <figure class="craft-tile" data-size="md" style="margin:0;">

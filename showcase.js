@@ -106,7 +106,10 @@
     var segs = [];
     for (var i = 0; i < n; i++) {
       segs.push({ type: 'hold', cam: i, d: i === 0 ? this.overview : this.hold });
-      segs.push({ type: 'move', from: i, to: (i + 1) % n, d: this.move });
+      // Longer trips down a tall page get more time, up to 2.4 times the base move
+      var to = cams[(i + 1) % n];
+      var trip = Math.hypot(to.px - cams[i].px, to.py - cams[i].py) / L.dw;
+      segs.push({ type: 'move', from: i, to: (i + 1) % n, d: this.move * clamp(trip / 0.6, 1, 2.4) });
     }
     var total = 0;
     for (var k = 0; k < segs.length; k++) total += segs[k].d;

@@ -7,8 +7,12 @@ Static site — no build step. Just HTML, a small runtime (`support.js`), and im
 ## Structure
 
 - `index.html` — homepage
-- `case-study.html` — eFishery "Designing Efficiency" case study
+- `craft.html` — all Craft pieces
+- `about.html` — about page
+- `case-study.html` — eFishery "Designing Efficiency" case study, opens in focus mode
+- `ai-agents.html` — "Designing a Public Service with AI Agents" case study, always in the focus-mode layout
 - `support.js` — required runtime (loads the page components)
+- `showcase.js` — motion for the Craft pieces
 - `image-slot.js` — drag-to-fill image placeholder component
 - `uploads/` — images, logos, and CV PDF
 

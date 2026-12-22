@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-focus="">
+<head>
+<meta charset="utf-8">
+<title>Designing a Public Service with AI Agents · Syamsul Ma'arief</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+  body{margin:0;background:#FFFFFF;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:#EAEAEA;color:#09090A;}
+  [data-frame]{position:relative; z-index:1;}
+  /* Reveal footer: the page sits on an opaque layer above a fixed footer. */
+  [data-frame]{background-color:var(--bg) !important; box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax);}
+  [data-foot-spacer]{height:var(--foot-h);}
+  :root{--foot-h:520px;}
+  [data-reveal-foot]{position:fixed; left:0; right:0; bottom:0; z-index:0; height:var(--foot-h); background:var(--foot-bg); color:var(--foot-text);}
+  .foot-inner{max-width:1220px; height:100%; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; border-left:1px solid var(--foot-line); border-right:1px solid var(--foot-line);}
+  .foot-left{display:flex; flex-direction:column; border-right:1px solid var(--foot-line); min-width:0;}
+  .foot-canvas{flex:1; min-height:80px; background-image:radial-gradient(var(--foot-dot) 1px, transparent 1.3px); background-size:20px 20px; border-bottom:1px solid var(--foot-line);}
+  .foot-lead{margin:0; padding:20px 28px; font-size:1.02rem; border-bottom:1px solid var(--foot-line);}
+  .foot-row{display:grid; grid-template-columns:150px minmax(0,1fr); border-bottom:1px solid var(--foot-line); transition:background .2s ease;}
+  .foot-row:hover{background:var(--foot-hover);}
+  .foot-row>span{padding:18px 28px;}
+  .foot-k{color:var(--foot-text); border-right:1px solid var(--foot-line);}
+  .foot-v{color:var(--foot-muted); display:flex; align-items:center; gap:8px; min-width:0; overflow-wrap:break-word;}
+  .foot-right{display:flex; flex-direction:column; min-width:0;}
+  .foot-name{padding:44px 36px 36px; border-bottom:1px solid var(--foot-line);}
+  .foot-title{margin:0; font-size:clamp(2.2rem,3.6vw,3.4rem); font-weight:600; letter-spacing:-0.03em; line-height:1.02;}
+  .foot-sub{margin:12px 0 0; color:var(--foot-muted); font-size:0.95rem;}
+  .foot-cols{flex:1; display:grid; grid-template-columns:1fr 1fr;}
+  .foot-col{display:flex; flex-direction:column; gap:14px; padding:32px 36px;}
+  .foot-col a{color:var(--foot-text); font-size:1.02rem; width:fit-content;}
+  .foot-col a:hover{text-decoration:underline; text-underline-offset:4px;}
+  .foot-col-end{border-left:1px solid var(--foot-line); flex-direction:column; justify-content:space-between; align-items:flex-start; gap:20px;}
+  .foot-theme{all:unset; box-sizing:border-box; cursor:pointer; width:44px; height:44px; border-radius:50%; border:1px solid var(--foot-line); color:var(--foot-text); display:inline-flex; align-items:center; justify-content:center; transition:border-color .2s ease;}
+  .foot-theme:hover{border-color:var(--foot-muted);}
+  .foot-theme:focus-visible{outline:2px solid var(--foot-text); outline-offset:3px;}
+  .foot-top{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; color:var(--foot-muted); font-size:0.95rem; padding:10px 0;}
+  .foot-top:hover{color:var(--foot-text);}
+  .foot-bar{grid-column:1 / -1; display:flex; justify-content:space-between; gap:16px; padding:16px 28px; border-top:1px solid var(--foot-line); color:var(--foot-muted); font-size:0.82rem;}
+  [data-reveal-foot] a:focus-visible, .foot-top:focus-visible{outline:2px solid var(--foot-text); outline-offset:3px;}
+  /* Small screens or short viewports: a plain footer, because a fixed one would cut its own content */
+  @media (max-width:980px), (max-height:700px){
+    [data-foot-spacer]{display:none;}
+    [data-reveal-foot]{position:relative; height:auto;}
+    [data-frame]{box-shadow:none; clip-path:none;}
+  }
+  @media (max-width:980px){
+    .foot-inner{grid-template-columns:minmax(0,1fr); border:0;}
+    .foot-left{border-right:0;}
+    .foot-canvas{min-height:72px;}
+    .foot-row{grid-template-columns:110px minmax(0,1fr);}
+    .foot-row>span{padding:16px 20px;}
+    .foot-lead{padding:18px 20px;}
+    .foot-name{padding:36px 20px 28px; border-top:0;}
+    .foot-col{padding:24px 20px;}
+    .foot-bar{flex-direction:column; padding:16px 20px;}
+  }
+  @media (max-width:480px){
+    .foot-row{grid-template-columns:minmax(0,1fr);}
+    .foot-k{border-right:0; padding-bottom:2px !important;}
+    .foot-v{padding-top:0 !important;}
+  }
+  html,body{overflow-x:clip;}
+  /* Focus mode: hides the sidebar and the canvas so only the story is left, in one centred column. */
+  .focus-progress, .focus-dock{display:none;}
+  html[data-focus] .focus-progress{display:block; position:fixed; top:0; left:0; right:0; height:3px; z-index:60; pointer-events:none;}
+  .focus-progress span{display:block; height:100%; background:var(--green); transform-origin:0 50%; transform:scaleX(var(--p,0));}
+  html[data-focus] .focus-dock{display:flex; position:fixed; left:50%; bottom:22px; z-index:60; transform:translateX(-50%); align-items:center; gap:4px; padding:5px; border-radius:100px; background:var(--dock-bg); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,0.10); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:opacity .25s ease, transform .25s ease; max-width:calc(100vw - 32px);}
+  .focus-dock button, .focus-dock .fd-exit{all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:10px; height:38px; border-radius:100px; color:var(--text); font-size:0.86rem; transition:background .2s ease;}
+  .focus-dock button:hover, .focus-dock .fd-exit:hover{background:var(--chip);}
+  .focus-dock .fd-toc{padding:0 12px 0 14px; min-width:0;}
+  .focus-dock .fd-num{font-variant-numeric:tabular-nums; font-weight:600; font-size:0.8rem; color:var(--green); flex:none;}
+  .focus-dock .fd-title{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30ch; min-width:0;}
+  .focus-dock .fd-toc svg{flex:none; color:var(--faint); transition:transform .2s ease;}
+  .focus-dock .fd-toc[aria-expanded="true"] svg{transform:rotate(180deg);}
+  .focus-dock .fd-sep{width:1px; height:20px; background:var(--line); flex:none;}
+  .focus-dock .fd-exit{width:38px; justify-content:center; color:var(--muted); flex:none;}
+  .focus-pop{position:absolute; left:50%; bottom:calc(100% + 10px); transform:translateX(-50%); width:min(340px, calc(100vw - 32px)); padding:8px; border-radius:16px; background:var(--bg); border:1px solid var(--line); box-shadow:0 18px 40px rgba(0,0,0,0.14);}
+  .focus-pop{display:none;}
+  html[data-focus-pop] .focus-pop{display:block;}
+  .focus-pop a{display:flex; gap:12px; align-items:baseline; padding:9px 12px; border-radius:10px; font-size:0.9rem; color:var(--muted);}
+  .focus-pop a:hover{background:var(--chip); color:var(--text);}
+  .focus-pop a[aria-current]{color:var(--text); font-weight:600;}
+  .focus-pop a span:first-child{font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:500; color:var(--faint); flex:none;}
+  .focus-pop a[aria-current] span:first-child{color:var(--green);}
+  .focus-pop p{margin:4px 12px 8px; font-size:0.76rem; color:var(--faint);}
+  html[data-focus] #root{background:var(--bg) !important; background-image:none !important;}
+  html[data-focus] [data-frame]{grid-template-columns:minmax(0,1fr) !important; max-width:none !important; border:0 !important; background:var(--bg) !important;}
+  html[data-focus] [data-frame]::before, html[data-focus] [data-frame]::after{display:none !important;}
+  html[data-focus] main>[data-sec]{max-width:860px !important; margin-left:auto !important; margin-right:auto !important;}
+  html[data-focus] main{padding-bottom:64px !important;}
+  html[data-focus-swap] main{opacity:0;}
+  main{transition:opacity .18s ease;}
+  @media (max-width:600px){
+    html[data-focus] .focus-dock{bottom:14px;}
+    .focus-dock .fd-title{max-width:18ch;}
+  }
+  @media (prefers-reduced-motion: reduce){ main, .focus-dock, .focus-dock svg{transition:none !important;} }
+  html[data-focus-end] .focus-dock{opacity:0; visibility:hidden; pointer-events:none; transform:translate(-50%,12px) !important;}
+  .nb{white-space:nowrap;}
+  /* Article: always in the focus-mode layout of case-study.html, one centred reading column */
+  main{max-width:720px; margin:0 auto; padding:28px 24px 96px !important;}
+  .back{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); font-size:1rem; transition:border-color .2s ease;}
+  .back:hover{border-color:var(--muted);}
+  main a:focus-visible, .focus-dock a:focus-visible, .focus-dock button:focus-visible{outline:2px solid var(--text); outline-offset:3px;}
+  h1{margin:56px 0 20px; font-size:clamp(2.1rem,5.2vw,3.2rem); font-weight:600; line-height:1.08; letter-spacing:-0.03em; text-wrap:balance;}
+  .lead{margin:0; font-size:clamp(1.08rem,1.6vw,1.22rem); line-height:1.6; color:var(--muted); text-wrap:pretty;}
+  article section{padding-top:72px; scroll-margin-top:-24px;}
+  h2{margin:0 0 22px; font-size:clamp(1.5rem,2.8vw,1.95rem); font-weight:600; line-height:1.18; letter-spacing:-0.02em; text-wrap:balance;}
+  article section p, article li{font-size:1.06rem; line-height:1.75; color:var(--muted); text-wrap:pretty;}
+  article section p{margin:0 0 20px;}
+  article strong{color:var(--text); font-weight:600;}
+  article section p a, article li a{color:var(--text); text-decoration:underline; text-decoration-color:var(--faint); text-underline-offset:4px;}
+  article section p a:hover, article li a:hover{text-decoration-color:currentColor;}
+  article ul{margin:4px 0 26px; padding:0 0 0 20px;}
+  article ul li{margin:0 0 12px; padding-left:6px;}
+  article ul li::marker{color:var(--faint);}
+  table{width:100%; border-collapse:collapse; margin:12px 0 32px; font-size:0.98rem; line-height:1.5;}
+  th{text-align:left; font-weight:600; font-size:0.9rem; padding:0 20px 12px 0; border-bottom:1px solid var(--text);}
+  td{padding:14px 20px 14px 0; border-bottom:1px solid var(--line); color:var(--muted); vertical-align:top;}
+  table[data-cols="2"] th, table[data-cols="2"] td{width:50%;}
+  table[data-cols="3"] td:last-child, table[data-cols="3"] th:last-child{width:28%; padding-right:0;}
+  figure{margin:32px 0;}
+  figcaption{margin-top:12px; font-size:0.88rem; line-height:1.5; color:var(--faint);}
+  .shot img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px;}
+  @media (min-width:1080px){ .shot.is-wide{margin-left:-130px; margin-right:-130px;} }
+  /* Before / After: both versions share one frame, the buttons fade between them */
+  .compare{display:flex; flex-direction:column; align-items:center; padding:40px 40px 44px; border-radius:16px; background:var(--panel); overflow:hidden;}
+  .cmp-switch{display:flex; padding:4px; gap:2px; border:1px solid var(--line); border-radius:100px; background:var(--bg);}
+  .cmp-switch button{all:unset; box-sizing:border-box; cursor:pointer; min-height:44px; padding:0 22px; border-radius:100px; display:inline-flex; align-items:center; font-size:0.9rem; font-weight:500; color:var(--muted); transition:background .2s ease, color .2s ease;}
+  .cmp-switch button:hover{color:var(--text);}
+  .cmp-switch button[aria-pressed="true"]{background:var(--inv-bg); color:var(--inv-text);}
+  .cmp-switch button:focus-visible{outline:2px solid var(--text); outline-offset:3px;}
+  .compare figcaption{order:1; margin:20px 0 28px; max-width:52ch; text-align:center; font-size:1rem; line-height:1.6; color:var(--text); text-wrap:balance;}
+  .compare div.cmp-stack{order:2; width:100%; border-radius:12px; box-shadow:0 18px 44px rgba(0,0,0,.10);}
+  .compare div.cmp-stack img{border-radius:12px;}
+  @media (max-width:600px){ .compare{padding:22px 14px 14px;} .compare figcaption{margin:16px 4px 20px; font-size:0.94rem;} }
+  .cmp-stack{display:grid;}
+  .cmp-stack>*{grid-area:1/1; transition:opacity .25s ease, visibility .25s;}
+  .compare[data-compare="before"] [data-v="after"], .compare[data-compare="after"] [data-v="before"]{opacity:0; visibility:hidden;}
+  @media (prefers-reduced-motion: reduce){ .cmp-stack>*, .cmp-switch button{transition:none;} }
+  .loop{border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .loop ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));}
+  .loop li{position:relative; padding:22px 22px 24px;}
+  .loop li+li{padding-left:32px; border-left:1px solid var(--line);}
+  .loop li+li::before{content:"\2192"; position:absolute; left:-13px; top:23px; width:25px; height:25px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--text); font-size:0.8rem; line-height:1;}
+  .loop li svg{display:block; width:26px; height:26px; margin:0 0 16px; color:var(--green);}
+  .loop h3{margin:0 0 10px; font-size:1.02rem; font-weight:600;}
+  article .loop p{margin:0; font-size:0.92rem; line-height:1.7;}
+  .loop figcaption{margin:0; padding:14px 22px; border-top:1px solid var(--line); background:var(--panel); color:var(--text);}
+  .loop figcaption::before{content:"\21BA"; margin-right:10px;}
+  @media (max-width:600px){
+    main{padding:20px 20px 88px !important;}
+    h1{margin-top:40px;}
+    article section{padding-top:56px;}
+    .loop ol{grid-template-columns:minmax(0,1fr);}
+    .loop li+li{border-left:0; border-top:1px solid var(--line);}
+    .loop li+li::before{content:"\2193"; left:22px; top:-13px;}
+    .loop li+li{padding-top:34px; padding-left:22px;}
+    table[data-cols="3"] thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+    table[data-cols="3"], table[data-cols="3"] tbody{display:block; border-top:1px solid var(--line);}
+    table[data-cols="3"] tr{display:block; padding:16px 0; border-bottom:1px solid var(--line);}
+    table[data-cols="3"] td{display:block; width:auto !important; padding:0; border:0;}
+    table[data-cols="3"] td+td{margin-top:4px;}
+    table[data-cols="3"] td:last-child{font-size:0.88rem; color:var(--faint);}
+    table[data-cols="3"] td:last-child::before{content:attr(data-l) ": ";}
+  }
+</style>
+</helmet>
+
+<div id="root" data-theme="light" style="--bg:#FFFFFF; --line:rgba(24,24,27,0.12); --line2:rgba(24,24,27,0.08); --text:#18181B; --muted:#4B4B53; --faint:#6B6B74; --green:#B4246E; --chip:rgba(24,24,27,0.035); --panel:#F4F4F5; --inv-bg:#18181B; --inv-text:#FFFFFF; --dock-bg:rgba(255,255,255,0.86); --grid-line:rgba(24,24,27,0.06); --card-glass:rgba(255,255,255,0.78); --c-efishery:#0B7E58; --c-potensiku:#9A6200; --c-alem:#0F779E; --on-accent:#FFFFFF; --canvas:#FAFAFA; --dot:rgba(24,24,27,0.16); --foot-bg:#111113; --foot-text:#FAFAFA; --foot-muted:#A1A1AA; --foot-line:rgba(255,255,255,0.12); --foot-dot:rgba(255,255,255,0.14); --foot-hover:rgba(255,255,255,0.05); background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; min-height:100vh; position:relative;">
+
+  <div data-frame="">
+    <main>
+      <a class="back" href="index.html#work" aria-label="Back to all work">←</a>
+      <article>
+      <h1>Designing a Public Service with AI Agents. More Screens, or Better Decisions?</h1>
+      <p class="lead">How my workflow moved from making screens to directing agents, told through <span class="nb">e-Meterai</span>, Indonesia’s digital stamp service.</p>
+      <section id="s1" data-sec-a="">
+        <h2>How my work changed</h2>
+        <p>I used to spend most of a project making screens. Now agents can make many of them, and I spend more of my time deciding what they should build and whether the result is right.</p>
+        <p>The work also happens in a different order. Feedback comes earlier, and I no longer finish the design before the code begins.</p>
+        <table data-cols="2"><thead><tr><th scope="col">Takes less of my time</th><th scope="col">Takes more of my time</th></tr></thead><tbody><tr><td data-l="Takes less of my time">Drawing screens from scratch</td><td data-l="Takes more of my time">Choosing the problem worth solving</td></tr><tr><td data-l="Takes less of my time">Producing many variations</td><td data-l="Takes more of my time">Picking one and explaining why</td></tr><tr><td data-l="Takes less of my time">Polishing static mockups</td><td data-l="Takes more of my time">Writing the rules and context agents work from</td></tr><tr><td data-l="Takes less of my time">Handing over files</td><td data-l="Takes more of my time">Checking the result and answering for it</td></tr></tbody></table>
+        <p>I didn’t plan this change. A difficult project pushed me into it.</p>
+      </section>
+      <section id="s2" data-sec-a="">
+        <h2>Where it started</h2>
+        <p>On an earlier government project, we had eight weeks for the whole project, not just the design. The data was incomplete, and requirements changed after almost every stakeholder meeting. The deadline stayed where it was.</p>
+        <p>My usual process, with polished files first and feedback second, was too slow. By the time a screen was ready to review, the question behind it had often changed.</p>
+        <p>So I started building with agents, and the design was delivered in less than a month. I’ve kept working this way since. The clearest example is <span class="nb">e-Meterai</span>, a website where people buy digital stamps and place them on their documents.</p>
+      </section>
+      <section id="s3" data-sec-a="">
+        <h2>My role: the agentic member of the team</h2>
+        <p>I’m still a product designer on the team. What I add is the ability to put agents to work, and to know when their output isn’t good enough. In practice, that means four skills.</p>
+        <ul><li><strong>Turning ambiguity into instructions.</strong> Meeting notes and scattered feedback become structured requirements, then prompts that Claude Code can build from.</li><li><strong>Turning judgment into reusable skills.</strong> When I repeat the same thinking, I write it down as an agent skill. One questions a requirement before any design starts. Another writes interface copy in clear, formal Indonesian.</li><li><strong>Giving agents context.</strong> Product context, current state and past decisions belong in files an agent can read, so each session doesn’t start from zero.</li><li><strong>Reviewing the work.</strong> I check generated screens for hierarchy, interaction, accessibility and readability before I share them.</li></ul>
+        <p>This is what a working session on <span class="nb">e-Meterai</span> looks like. The prototype is already running while three agents build different sets of screens in Figma at the same time. I split the work by user task, so each agent has a clear scope and I can review one flow at a time.</p>
+        <figure class="shot is-wide"><img src="uploads/cs-agents-session.webp" width="1658" height="1064" loading="lazy" alt="A working session: the e-Meterai prototype on the left, an agent&#39;s commit note below it, and three Figma tasks running in the background on the right"><figcaption>Left: the running prototype, with review comments. Right: three agents building Figma screens in parallel. Below: an agent reports that its update went to a working branch, not to main.</figcaption></figure>
+        <p>I didn’t track the time for each round, so I won’t put a number on it. In practice, a new direction could be ready in hours rather than days.</p>
+        <p>The bigger change was in the meetings. People stopped imagining how a static screen might work and started reacting to something they could use, so their feedback became specific.</p>
+        <p>My design peers, including our copywriter, now use these skills and workflows too.</p>
+      </section>
+      <section id="s4" data-sec-a="">
+        <h2>From raw output to real design</h2>
+        <p>An agent’s first output is usually raw. The screen looks finished but feels generic, the kind of thing people now call AI slop. When I fixed each one from scratch, I lost the time the agent had saved me.</p>
+        <p>The stamp step in <span class="nb">e-Meterai</span> started this way. It’s where people place the digital stamp on a document they’ve uploaded, and the first version came straight from an agent.</p>
+        <p>So I started giving agents better material to begin with: references and a written design direction. I also have them work with two skills that I now use on every project. I didn’t write either of them.</p>
+        <ul><li><strong>For the interface:</strong> <a href="https://github.com/miqdadbadjuber/anti-slop" target="_blank" rel="noopener">anti-slop</a>, an open-source rulebook by miqdadbadjuber. Three of its rules matter most to me: every major design decision needs a one-line reason, a button that does nothing isn’t allowed, and a number without a real source shouldn’t be shown.</li><li><strong>For the words:</strong> <a href="https://gist.github.com/orepras/3e1ca8974fc51d11825f142fa6a66635" target="_blank" rel="noopener">a plain Indonesian writing skill</a> by Prasaja Mukti Aji, who’s on the same team as me. Agents use it to write and audit copy: short sentences, no bureaucratic language, and nothing that reads like a translation from English.</li></ul>
+        <p>The skills catch what is generic. They can’t tell me what the product should feel like. For that, I go back to my references and my own intuition, and I keep adjusting until the screen feels like someone thought about the person using it.</p>
+        <p>Here is that stamp step again, before and after I added the references and skills and kept adjusting.</p>
+        <figure class="shot is-wide compare" data-compare="before">
+  <div class="cmp-switch" role="group" aria-label="Compare the two versions"><button type="button" data-cmp="before" aria-pressed="true">Before</button><button type="button" data-cmp="after" aria-pressed="false">After</button></div>
+  <div class="cmp-stack"><img data-v="before" src="uploads/cs-emeterai-before.webp" width="1904" height="1176" alt="Early e-Meterai screen with a red logo, combining a document preview made of grey lines, a summary and a PIN form"><img data-v="after" src="uploads/cs-emeterai-after.webp" width="1904" height="1176" alt="Later e-Meterai screen with a pink logo, showing a realistic letter with a stamp marker and short placement guidance beside it"></div>
+  <figcaption class="cmp-stack"><span data-v="before">Before: the agent’s raw output. It looks tidy, but placing the stamp and entering a PIN compete on one screen.</span><span data-v="after">After: one task, a realistic document, and guidance beside the action. The person and document are sample data.</span></figcaption>
+</figure>
+        <p>Four things felt wrong in the first version:</p>
+        <ul><li><strong>It asked for too much at once.</strong> Now this step is only about placing the stamp.</li><li><strong>The document looked fake.</strong> Nobody can judge where a stamp belongs on grey lines. A real-looking letter with a signature makes the decision clear.</li><li><strong>The page talked to reviewers.</strong> A banner listed what had been improved. Someone using the service doesn’t need that, so I removed it.</li><li><strong>The help didn’t match the step.</strong> A file format hint stayed on screen after the upload was done. Now the guidance covers where to place the stamp, how to move it with a keyboard, and what to do if the page isn’t A4.</li></ul>
+        <p>A screen can pass every rule and still feel wrong. Noticing that is my job.</p>
+      </section>
+      <section id="s5" data-sec-a="">
+        <h2>Between design and code</h2>
+        <p>I used to finish a design and then hand it over to be built. On <span class="nb">e-Meterai</span>, design and code moved together, with an agent working in between.</p>
+        <figure class="loop">
+  <ol>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.7 21.3a1 1 0 0 1-1.4 0l-1.6-1.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4z"/><path d="m18 13-1.4-6.9a1 1 0 0 0-.7-.8L3.2 2a1 1 0 0 0-1.2 1.2l3.3 12.7a1 1 0 0 0 .8.7L13 18"/><path d="m2.3 2.3 7.3 7.3"/><circle cx="11" cy="11" r="2"/></svg><h3>Design</h3><p>Priority and hierarchy</p><p>Tokens and components</p><p>Rules and states</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg><h3>Agent</h3><p>Reads the rules</p><p>Builds the screen</p><p>Revises from feedback</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><h3>Code</h3><p>Working prototype</p><p>Real data</p><p>Real screen sizes</p></li>
+  </ol>
+  <figcaption>I review what runs, then update the design and its rules</figcaption>
+</figure>
+        <p><strong>Design to code.</strong> A picture of a screen isn’t enough for an agent. It can copy how something looks and still miss why it works. So I hand over the decision as well: what matters first, which tokens and components to use, how each state behaves, and what must never change.</p>
+        <p><strong>A record of every change.</strong> My agent work now goes through GitHub. An agent works on its own branch before a change joins the main version. The history shows what changed and why, and a change can be undone if it’s wrong.</p>
+        <figure class="shot"><img src="uploads/cs-github-pr.webp" width="1060" height="370" loading="lazy" alt="A GitHub commit page: pull request 23 from an agent&#39;s branch merged into main, with a version note and five files changed"><figcaption>From another internal project: an agent’s branch merged into the main version through pull request #23, with a version note and five changed files.</figcaption></figure>
+        <p>I don’t review every line of code. I judge the result by using the prototype. GitHub is there so the team can see how each version came about.</p>
+        <p><strong>A link instead of a mockup.</strong> When a change reaches the main version, Cloudflare builds the prototype and publishes it as a link. On <span class="nb">e-Meterai</span>, most of these builds took under a minute, so a fix could be checked in the browser soon after it was made. Stakeholders respond to something they can use.</p>
+        <figure class="shot is-wide"><img src="uploads/cs-cloudflare-deploys.webp" width="1994" height="1137" loading="lazy" alt="The Cloudflare dashboard for the e-Meterai prototype, open on the Deployments tab: the active deployment on top and eleven deployments below it, each with a version note and build time"><figcaption>Eleven <span class="nb">e-Meterai</span> deployments from about one day of work. Each has a version note, so every change can be traced.</figcaption></figure>
+        <p>The version notes show why each change was made. The latest one updates copy from review comments. An earlier one fixes mobile screens after a responsive audit. Feedback goes into the next version instead of waiting for the next presentation.</p>
+        <p><strong>Code to design.</strong> A running screen shows what a static frame hides. A layout that works on a laptop can break on a phone. On <span class="nb">e-Meterai</span>, a responsive audit of the running prototype led to a round of mobile fixes, and those fixes went straight into the next versions.</p>
+        <p><strong>Code first, then Figma.</strong> On <span class="nb">e-Meterai</span>, I reversed the usual order. I designed the whole product in Claude Code so stakeholders could review a working version quickly. Once they approved the prototype, I used an agent to update the screens in Figma too, where engineers could inspect them and build from them. Figma still mattered. It just came at the end, as the handoff.</p>
+        <figure class="shot is-wide"><img src="uploads/cs-figma-handoff.webp" width="1511" height="985" loading="lazy" alt="The e-Meterai Figma file: screens grouped into sections by flow, with the section list on the left and notes beside the homepage"><figcaption>The Figma file I set up through my agent, with screens grouped by flow for engineers to inspect.</figcaption></figure>
+        <p><strong>One design system for both.</strong> If design and code read from different rules, they drift apart. In my design system work, I’ve explored one set of tokens that feeds several brands and platforms, so a color or spacing decision only has to be made once.</p>
+        <p>Indonesia’s government now has a shared standard like this too. The <a href="https://design.inadigital.go.id/" target="_blank" rel="noopener">INA Digital Design System (IDDS)</a> is public, and it gives ministries and agencies the same components, patterns and accessibility guidance, while each one keeps its own identity through a theme. With agents building more of the screens, that common ground matters even more. When every team and every agent reads the same rules, public services can feel like they belong together.</p>
+        <p>The prototype is there to help the team decide before engineers start the real build.</p>
+      </section>
+      <section id="s6" data-sec-a="">
+        <h2>What I kept</h2>
+        <p><strong>Priority.</strong> Every review can add another request. I decide what people need to see first, and what can wait until they ask for it.</p>
+        <p><strong>Rules.</strong> Good prompts help, but firm constraints help more. Keeping each step to one task, for example, settles many small decisions before an agent gets to make them.</p>
+        <p><strong>Challenge.</strong> For major decisions, I have agents argue from six perspectives: product, data, engineering, executive, staff and UX. It helps me find weak points before a meeting does. The views are simulated, so I treat them as practice for the real conversation. The final choice is still made with stakeholders.</p>
+      </section>
+      <section id="s7" data-sec-a="">
+        <h2>Going through the flow again</h2>
+        <p>Each screen an agent makes can look fine on its own. The problems often show up between screens.</p>
+        <p>The stamp step had one of these too. In the first version, people entered their PIN and went straight to processing. There was no separate step to check everything first. A stamp costs Rp10,000, so that check matters. The flow now goes from upload to document details, then position, then confirmation.</p>
+        <p>That’s why I go through the flow again from start to finish, to make sure each step leads naturally to the next. Doing that led me to three decisions on <span class="nb">e-Meterai</span>. I show people what to prepare before they sign up. I remind them not to compress or merge a file once it’s stamped. And if stamping fails, I tell them how to try again without paying twice.</p>
+        <p>None of this shows up when I look at one screen at a time. I have to walk the whole path myself.</p>
+      </section>
+      <section id="s8" data-sec-a="">
+        <h2>The workflow I use now</h2>
+        <table data-cols="3"><thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Who leads</th></tr></thead><tbody><tr><td data-l="Step"><strong>Frame</strong></td><td data-l="What happens">Question the request and find the decision behind it</td><td data-l="Who leads">Me</td></tr><tr><td data-l="Step"><strong>Constrain</strong></td><td data-l="What happens">Set the rules, design system and context</td><td data-l="Who leads">Me</td></tr><tr><td data-l="Step"><strong>Generate</strong></td><td data-l="What happens">Explore directions and build them in code</td><td data-l="Who leads">Agents, within my rules</td></tr><tr><td data-l="Step"><strong>Challenge</strong></td><td data-l="What happens">Test options from different perspectives</td><td data-l="Who leads">Me, with agents</td></tr><tr><td data-l="Step"><strong>Verify</strong></td><td data-l="What happens">Click through the whole flow, and check components, accessibility and content</td><td data-l="Who leads">Me</td></tr><tr><td data-l="Step"><strong>Decide</strong></td><td data-l="What happens">Choose, explain and take responsibility</td><td data-l="Who leads">Me, with stakeholders</td></tr></tbody></table>
+        <p>The steps form a loop. What we learn from running code goes back to the framing or the rules, and the next version starts from there.</p>
+        <p>For me, using AI efficiently means fewer wrong rounds. More screens only help if they lead to a better decision.</p>
+      </section>
+      <section id="s9" data-sec-a="">
+        <h2>Steps ahead</h2>
+        <p><strong>For designers.</strong> Making things faster is no longer enough to stand out. <a href="https://designbetter.com/design-report" target="_blank" rel="noopener">The Design Report 2026</a> found that many designers now build, but it hasn’t brought them more influence. Some describe this as a K-shaped split, where part of the work loses value while another part gains it. I think the part that gains is framing, judgment and accountability.</p>
+        <p><strong>For teams.</strong> Design systems now have a second reader. People still use them, and so do agents. A rule that only lives in a senior designer’s head helps neither. Teams will also need someone who can connect the two: a designer with judgment who can direct agents and work close to code.</p>
+        <p>I don’t know how much more of the making agents will take on. I do know which part of the work I want to keep getting better at.</p>
+      </section>
+      </article>
+    </main>
+  </div>
+
+  <div class="focus-progress" aria-hidden="true"><span></span></div>
+  <div class="focus-dock" data-focus-dock="" role="region" aria-label="Focus mode">
+    <div class="focus-pop" id="focus-pop">
+      <p>Jump to a section</p>
+      <nav aria-label="Sections" data-focus-list=""><a href="#s1" data-ftoc="#s1"><span>01</span><span>How my work changed</span></a><a href="#s2" data-ftoc="#s2"><span>02</span><span>Where it started</span></a><a href="#s3" data-ftoc="#s3"><span>03</span><span>My role: the agentic member of the team</span></a><a href="#s4" data-ftoc="#s4"><span>04</span><span>From raw output to real design</span></a><a href="#s5" data-ftoc="#s5"><span>05</span><span>Between design and code</span></a><a href="#s6" data-ftoc="#s6"><span>06</span><span>What I kept</span></a><a href="#s7" data-ftoc="#s7"><span>07</span><span>Going through the flow again</span></a><a href="#s8" data-ftoc="#s8"><span>08</span><span>The workflow I use now</span></a><a href="#s9" data-ftoc="#s9"><span>09</span><span>Steps ahead</span></a></nav>
+    </div>
+    <button type="button" class="fd-toc" aria-expanded="false" aria-controls="focus-pop"><span class="fd-num">01 / 09</span><span class="fd-title">How my work changed</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <span class="fd-sep" aria-hidden="true"></span>
+    <a class="fd-exit" href="index.html#work" aria-label="Close and go back to all work" title="Back to all work"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+  </div>
+
+
+  <!-- Spacer: lets the page scroll past its content so the fixed footer underneath is revealed -->
+  <div data-foot-spacer="" aria-hidden="true"></div>
+
+  <!-- REVEAL FOOTER: fixed on the bottom layer; the page lifts off it at the end of the scroll -->
+  <footer id="contact" data-reveal-foot="">
+    <div class="foot-inner">
+      <div class="foot-left">
+        <div class="foot-canvas" aria-hidden="true"></div>
+        <p class="foot-lead">Have a project in mind? Let's talk.</p>
+          <a class="foot-row" href="mailto:maarief.syamsul12@gmail.com">
+            <span class="foot-k">Email</span>
+            <span class="foot-v">maarief.syamsul12@gmail.com</span>
+          </a>
+          <a class="foot-row" href="https://wa.me/6282120132205" target="_blank" rel="noopener">
+            <span class="foot-k">WhatsApp</span>
+            <span class="foot-v">+62 821 2013 2205</span>
+          </a>
+          <a class="foot-row" href="https://linkedin.com/in/syamsularyy/" target="_blank" rel="noopener">
+            <span class="foot-k">LinkedIn</span>
+            <span class="foot-v">linkedin.com/in/syamsularyy</span>
+          </a>
+          <a class="foot-row" href="https://drive.google.com/file/d/1LZfHpbmhwr5f6K6LpSFYZjnFZ4JXe0Xz/view" target="_blank" rel="noopener">
+            <span class="foot-k">Resume</span>
+            <span class="foot-v">View resume<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M17 7l-10 10"></path><path d="M8 7l9 0l0 9"></path></svg></span>
+          </a>
+      </div>
+      <div class="foot-right">
+        <div class="foot-name">
+          <p class="foot-title">Syamsul Ma'arief</p>
+          <p class="foot-sub">Product Designer · Jakarta, Indonesia</p>
+        </div>
+        <div class="foot-cols">
+          <nav aria-label="Footer" class="foot-col">
+            <a href="index.html#work">Work</a>
+            <a href="craft.html">Craft</a>
+            <a href="about.html">About</a>
+          </nav>
+          <div class="foot-col foot-col-end">
+            <button type="button" class="foot-theme" data-theme-toggle="" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}">
+              <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path></svg></sc-if>
+              <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"></path></svg></sc-if>
+            </button>
+            <button type="button" class="foot-top" onClick="{{ backToTop }}">Back to top <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M12 5l0 14"></path><path d="M18 11l-6 -6"></path><path d="M6 11l6 -6"></path></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>Last update: <time datetime="2026-12-09">09/12/2026</time></span>
+        <span>© 2026 · <abbr title="Syamsul Ma'arief" style="text-decoration:none;">SM</abbr></span>
+      </div>
+    </div>
+  </footer>
+
+  <span id="top" style="position:absolute; top:0;"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1220,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { theme: 'light' };
+
+  THEMES = {
+    dark: {
+      '--bg': '#09090A', '--line': 'rgba(255,255,255,0.09)', '--line2': 'rgba(255,255,255,0.06)',
+      '--text': '#EAEAEA', '--muted': '#A1A1A7', '--faint': '#82828A', '--green': '#F27DB4',
+      '--chip': 'rgba(255,255,255,0.045)', '--panel': '#15151A', '--inv-bg': '#F4F4F2', '--inv-text': '#0c0c0d',
+      '--dock-bg': 'rgba(18,18,20,0.82)', '--grid-line': 'rgba(255,255,255,0.05)', '--card-glass': 'rgba(20,21,22,0.86)',
+      '--c-efishery': '#10B981', '--c-potensiku': '#FFA302', '--c-alem': '#15A9E1', '--on-accent': '#09090A',
+      '--canvas': '#0E0E10', '--dot': 'rgba(255,255,255,0.11)',
+      '--foot-bg': '#F4F4F5', '--foot-text': '#18181B', '--foot-muted': '#52525B', '--foot-line': 'rgba(24,24,27,0.12)', '--foot-dot': 'rgba(24,24,27,0.16)', '--foot-hover': 'rgba(24,24,27,0.04)',
+    },
+    light: {
+      '--bg': '#FFFFFF', '--line': 'rgba(24,24,27,0.12)', '--line2': 'rgba(24,24,27,0.08)',
+      '--text': '#18181B', '--muted': '#4B4B53', '--faint': '#6B6B74', '--green': '#B4246E',
+      '--chip': 'rgba(24,24,27,0.035)', '--panel': '#F4F4F5', '--inv-bg': '#18181B', '--inv-text': '#FFFFFF',
+      '--dock-bg': 'rgba(255,255,255,0.86)', '--grid-line': 'rgba(24,24,27,0.06)', '--card-glass': 'rgba(255,255,255,0.78)',
+      '--c-efishery': '#0B7E58', '--c-potensiku': '#9A6200', '--c-alem': '#0F779E', '--on-accent': '#FFFFFF',
+      '--canvas': '#FAFAFA', '--dot': 'rgba(24,24,27,0.16)',
+      '--foot-bg': '#111113', '--foot-text': '#FAFAFA', '--foot-muted': '#A1A1AA', '--foot-line': 'rgba(255,255,255,0.12)', '--foot-dot': 'rgba(255,255,255,0.14)', '--foot-hover': 'rgba(255,255,255,0.05)',
+    },
+  };
+
+  applyTheme(name) {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const vars = this.THEMES[name] || this.THEMES.light;
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    root.setAttribute('data-theme', name);
+    document.body.style.background = vars['--bg'];
+    try { localStorage.setItem('pf-theme', name); } catch (e) {}
+  }
+
+  componentDidMount() {
+    this._footFocus = () => {
+      const foot = document.querySelector('[data-reveal-foot]');
+      if (foot && getComputedStyle(foot).position === 'fixed') window.scrollTo(0, document.documentElement.scrollHeight);
+    };
+    const footEl = document.querySelector('[data-reveal-foot]');
+    if (footEl) footEl.addEventListener('focusin', this._footFocus);
+    let saved = 'light';
+    try { saved = localStorage.getItem('pf-theme') || 'light'; } catch (e) {}
+    this.applyTheme(saved);
+    if (saved !== this.state.theme) this.setState({ theme: saved });
+
+    document.documentElement.setAttribute('data-focus', '');
+    document.querySelectorAll('.compare').forEach((fig) => {
+      const btns = fig.querySelectorAll('[data-cmp]');
+      btns.forEach((b) => b.addEventListener('click', () => {
+        fig.setAttribute('data-compare', b.getAttribute('data-cmp'));
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      }));
+    });
+    this._toc = document.querySelector('.focus-dock .fd-toc');
+    this._links = Array.from(document.querySelectorAll('[data-focus-list] a'));
+    this._onToc = () => this.pop(!this._open);
+    this._onDoc = (e) => {
+      if (this._open && (!e.target.closest('[data-focus-dock]') || e.target.closest('[data-focus-list] a'))) this.pop(false);
+    };
+    this._onKey = (e) => { if (e.key === 'Escape' && this._open) { this.pop(false); this._toc.focus(); } };
+    this._toc.addEventListener('click', this._onToc);
+    document.addEventListener('click', this._onDoc);
+    window.addEventListener('keydown', this._onKey);
+    this._scroll = () => {
+      if (this._tick) return;
+      this._tick = requestAnimationFrame(() => { this._tick = 0; this.track(); });
+    };
+    window.addEventListener('scroll', this._scroll, { passive: true });
+    window.addEventListener('resize', this._scroll);
+    this.track();
+  }
+
+  pop(open) {
+    this._open = open;
+    document.documentElement.toggleAttribute('data-focus-pop', open);
+    this._toc.setAttribute('aria-expanded', String(open));
+    if (open) { const cur = this._links.find((l) => l.hasAttribute('aria-current')) || this._links[0]; if (cur) cur.focus(); }
+  }
+
+  // Reading progress, current section, and hiding the dock once the footer shows.
+  track() {
+    const vh = window.innerHeight;
+    const r = document.querySelector('main').getBoundingClientRect();
+    const total = r.height - vh;
+    const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    document.querySelector('.focus-progress span').style.setProperty('--p', p.toFixed(4));
+    document.documentElement.toggleAttribute('data-focus-end', r.bottom < vh * 0.75);
+    let idx = 0;
+    this._links.forEach((l, i) => {
+      if (document.querySelector(l.getAttribute('data-ftoc')).getBoundingClientRect().top <= vh * 0.34) idx = i;
+    });
+    if (r.bottom <= vh + 4) idx = this._links.length - 1;
+    if (idx === this._idx) return;
+    this._idx = idx;
+    this._links.forEach((l, i) => { if (i === idx) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    const name = this._links[idx].children[1].textContent;
+    document.querySelector('.fd-num').textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(this._links.length).padStart(2, '0');
+    document.querySelector('.fd-title').textContent = name;
+    this._toc.setAttribute('aria-label', 'Section ' + (idx + 1) + ' of ' + this._links.length + ': ' + name + '. Show all sections');
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._scroll);
+    window.removeEventListener('resize', this._scroll);
+    window.removeEventListener('keydown', this._onKey);
+    document.removeEventListener('click', this._onDoc);
+    if (this._toc) this._toc.removeEventListener('click', this._onToc);
+  }
+
+  renderVals() {
+    return {
+      isDark: this.state.theme === 'dark',
+      isLight: this.state.theme === 'light',
+      themeLabel: this.state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      backToTop: () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        const first = document.querySelector('.back');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 600);
+      },
+      toggleTheme: () => {
+        const next = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
