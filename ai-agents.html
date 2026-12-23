@@ -154,19 +154,21 @@
   .loop ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));}
   .loop li{position:relative; padding:22px 22px 24px;}
   .loop li+li{padding-left:32px; border-left:1px solid var(--line);}
-  .loop li+li::before{content:"\2192"; position:absolute; left:-13px; top:23px; width:25px; height:25px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--text); font-size:0.8rem; line-height:1;}
+  .loop .hop{position:absolute; left:-13px; top:23px; box-sizing:border-box; width:25px; height:25px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--text);}
   .loop li svg{display:block; width:26px; height:26px; margin:0 0 16px; color:var(--green);}
+  .loop li .hop svg{display:block; width:14px; height:14px; margin:0; color:inherit;}
   .loop h3{margin:0 0 10px; font-size:1.02rem; font-weight:600;}
   article .loop p{margin:0; font-size:0.92rem; line-height:1.7;}
   .loop figcaption{margin:0; padding:14px 22px; border-top:1px solid var(--line); background:var(--panel); color:var(--text);}
-  .loop figcaption::before{content:"\21BA"; margin-right:10px;}
+  .loop figcaption svg{display:inline-block; width:16px; height:16px; margin-right:10px; vertical-align:-0.16em;}
   @media (max-width:600px){
     main{padding:20px 20px 88px !important;}
     h1{margin-top:40px;}
     article section{padding-top:56px;}
     .loop ol{grid-template-columns:minmax(0,1fr);}
     .loop li+li{border-left:0; border-top:1px solid var(--line);}
-    .loop li+li::before{content:"\2193"; left:22px; top:-13px;}
+    .loop .hop{left:22px; top:-13px;}
+    .loop li .hop svg{transform:rotate(90deg);}
     .loop li+li{padding-top:34px; padding-left:22px;}
     table[data-cols="3"] thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
     table[data-cols="3"], table[data-cols="3"] tbody{display:block; border-top:1px solid var(--line);}
@@ -183,7 +185,7 @@
 
   <div data-frame="">
     <main>
-      <a class="back" href="index.html#work" aria-label="Back to all work">←</a>
+      <a class="back" href="index.html#work" aria-label="Back to all work"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path></svg></a>
       <article>
       <h1>Designing a Public Service with AI Agents. More Screens, or Better Decisions?</h1>
       <p class="lead">How my workflow moved from making screens to directing agents, told through <span class="nb">e-Meterai</span>, Indonesia’s digital stamp service.</p>
@@ -232,11 +234,11 @@
         <p>I used to finish a design and then hand it over to be built. On <span class="nb">e-Meterai</span>, design and code moved together, with an agent working in between.</p>
         <figure class="loop">
   <ol>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.7 21.3a1 1 0 0 1-1.4 0l-1.6-1.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4z"/><path d="m18 13-1.4-6.9a1 1 0 0 0-.7-.8L3.2 2a1 1 0 0 0-1.2 1.2l3.3 12.7a1 1 0 0 0 .8.7L13 18"/><path d="m2.3 2.3 7.3 7.3"/><circle cx="11" cy="11" r="2"/></svg><h3>Design</h3><p>Priority and hierarchy</p><p>Tokens and components</p><p>Rules and states</p></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg><h3>Agent</h3><p>Reads the rules</p><p>Builds the screen</p><p>Revises from feedback</p></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><h3>Code</h3><p>Working prototype</p><p>Real data</p><p>Real screen sizes</p></li>
+    <li><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path><path d="M6 3m0 3a3 3 0 0 1 3 -3h6a3 3 0 0 1 3 3v0a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3z"></path><path d="M9 9a3 3 0 0 0 0 6h3m-3 0a3 3 0 1 0 3 3v-15"></path></svg><h3>Design</h3><p>Priority and hierarchy</p><p>Tokens and components</p><p>Rules and states</p></li>
+    <li><span class="hop"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></span><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"></path><path d="M12 2v2"></path><path d="M9 12v9"></path><path d="M15 12v9"></path><path d="M5 16l4 -2"></path><path d="M15 14l4 2"></path><path d="M9 18h6"></path><path d="M10 8v.01"></path><path d="M14 8v.01"></path></svg><h3>Agent</h3><p>Reads the rules</p><p>Builds the screen</p><p>Revises from feedback</p></li>
+    <li><span class="hop"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg></span><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"></path><path d="M17 8l4 4l-4 4"></path><path d="M14 4l-4 16"></path></svg><h3>Code</h3><p>Working prototype</p><p>Real data</p><p>Real screen sizes</p></li>
   </ol>
-  <figcaption>I review what runs, then update the design and its rules</figcaption>
+  <figcaption><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.95 11a8 8 0 1 0 -.5 4m.5 5v-5h-5"></path></svg>I review what runs, then update the design and its rules</figcaption>
 </figure>
         <p><strong>Design to code.</strong> A picture of a screen isn’t enough for an agent. It can copy how something looks and still miss why it works. So I hand over the decision as well: what matters first, which tokens and components to use, how each state behaves, and what must never change.</p>
         <p><strong>A record of every change.</strong> My agent work now goes through GitHub. An agent works on its own branch before a change joins the main version. The history shows what changed and why, and a change can be undone if it’s wrong.</p>
@@ -287,9 +289,9 @@
       <p>Jump to a section</p>
       <nav aria-label="Sections" data-focus-list=""><a href="#s1" data-ftoc="#s1"><span>01</span><span>How my work changed</span></a><a href="#s2" data-ftoc="#s2"><span>02</span><span>Where it started</span></a><a href="#s3" data-ftoc="#s3"><span>03</span><span>My role: the agentic member of the team</span></a><a href="#s4" data-ftoc="#s4"><span>04</span><span>From raw output to real design</span></a><a href="#s5" data-ftoc="#s5"><span>05</span><span>Between design and code</span></a><a href="#s6" data-ftoc="#s6"><span>06</span><span>What I kept</span></a><a href="#s7" data-ftoc="#s7"><span>07</span><span>Going through the flow again</span></a><a href="#s8" data-ftoc="#s8"><span>08</span><span>The workflow I use now</span></a><a href="#s9" data-ftoc="#s9"><span>09</span><span>Steps ahead</span></a></nav>
     </div>
-    <button type="button" class="fd-toc" aria-expanded="false" aria-controls="focus-pop"><span class="fd-num">01 / 09</span><span class="fd-title">How my work changed</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" class="fd-toc" aria-expanded="false" aria-controls="focus-pop"><span class="fd-num">01 / 09</span><span class="fd-title">How my work changed</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6 -6l6 6"/></svg></button>
     <span class="fd-sep" aria-hidden="true"></span>
-    <a class="fd-exit" href="index.html#work" aria-label="Close and go back to all work" title="Back to all work"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+    <a class="fd-exit" href="index.html#work" aria-label="Close and go back to all work" title="Back to all work"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></a>
   </div>
 
 

@@ -26,8 +26,8 @@
   .sc-host-x{width:100% !important; height:100% !important; display:block !important;}
   @keyframes marqueeX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
   /* highlighter: a marker stroke sweeps under the key phrase once, after load */
-  [data-theme="light"] .hl{--hl:rgba(250,204,21,.42);}
-  [data-theme="dark"] .hl{--hl:rgba(250,204,21,.26);}
+  :where(#root)[data-theme="light"] .hl{--hl:rgba(250,204,21,.42);}
+  :where(#root)[data-theme="dark"] .hl{--hl:rgba(250,204,21,.26);}
   .hl{background-image:linear-gradient(var(--hl),var(--hl)); background-repeat:no-repeat; background-position:0 86%; background-size:0% .44em; padding:0 .04em; margin:0 -.04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background-size 1s cubic-bezier(.65,0,.35,1) .5s;}
   html[data-hl] .hl{background-size:100% .44em;}
   @media (prefers-reduced-motion: reduce){.hl{transition:none;}}
@@ -36,8 +36,8 @@
      to its frame (measured from the 1440x800 source); Potensiku
      uses a *-cut.png copy with the edge-connected background keyed to transparent. */
   /* soft, low-contrast frame so the gradient thumbnails melt into the page */
-  [data-theme="light"]{--thumb-line:rgba(24,24,27,.06); --thumb-line-hover:rgba(24,24,27,.16);}
-  [data-theme="dark"]{--thumb-line:rgba(255,255,255,.06); --thumb-line-hover:rgba(255,255,255,.18);}
+  :where(#root)[data-theme="light"]{--thumb-line:rgba(24,24,27,.06); --thumb-line-hover:rgba(24,24,27,.16);}
+  :where(#root)[data-theme="dark"]{--thumb-line:rgba(255,255,255,.06); --thumb-line-hover:rgba(255,255,255,.18);}
   [data-thumb]{container-type:inline-size;}
   [data-thumb="efishery"]{background:radial-gradient(70% 90% at 85% 0%, rgba(209,250,229,.35) 0%, rgba(209,250,229,0) 62%), radial-gradient(65% 75% at 0% 100%, rgba(5,150,105,.35) 0%, rgba(5,150,105,0) 70%), linear-gradient(160deg, #86DDB8 0%, #4FCB98 50%, #22B07E 100%);}
   /* fine film grain over the gradient so it reads less digital-smooth */
@@ -55,7 +55,7 @@
   .marquee-track .logo{position:relative; flex:none; margin-right:48px; display:block;}
   /* resting state: the logo's own colours, muted and faded; full colour on hover */
   .marquee-track .logo img{position:absolute; inset:0; width:100%; height:100%; display:block; filter:saturate(.4); opacity:.55; transition:filter .4s ease, opacity .4s ease;}
-  [data-theme="dark"] .marquee-track .logo img{opacity:.55;}
+  :where(#root)[data-theme="dark"] .marquee-track .logo img{opacity:.55;}
   /* lighter brand colours (sky blue, teal) need more weight to sit level with the rest */
   .marquee-track .logo:is([data-logo="alemhealth"],[data-logo="bsi"]) img{opacity:.8;}
   .marquee-track .logo:hover img{filter:none; opacity:1 !important;}
@@ -66,9 +66,9 @@
   .marquee-track .logo-yc{display:flex; align-items:center; gap:7px; height:22px;}
   .marquee-track .yc-box{position:relative; flex:none; width:22px; height:22px;}
   .marquee-track .yc-text{font-weight:700; font-size:17px; letter-spacing:-0.01em; line-height:1; white-space:nowrap; color:var(--text); opacity:.55; transition:opacity .4s ease;}
-  [data-theme="dark"] .marquee-track .yc-text{opacity:.55;}
+  :where(#root)[data-theme="dark"] .marquee-track .yc-text{opacity:.55;}
   .marquee-track .logo-yc:hover .yc-text{opacity:1;}
-  [data-theme="light"] .marquee-track [data-on="dark"], [data-theme="dark"] .marquee-track [data-on="light"]{display:none;}
+  :where(#root)[data-theme="light"] .marquee-track [data-on="dark"], :where(#root)[data-theme="dark"] .marquee-track [data-on="light"]{display:none;}
   @media (prefers-reduced-motion: reduce){.marquee-track .logo img,.marquee-track .yc-text{transition:none;}}
   .marquee-mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
   input:focus,textarea:focus,select:focus{border-color:rgba(255,255,255,0.28) !important;}
@@ -83,10 +83,10 @@
   #dock-pill{background:rgba(20,18,14,0.1) !important;}
   #dock-nav a[data-dock]{color:#6A6458 !important;}
   #dock-nav a[data-dock][data-active="1"]{color:#1A1814 !important;}
-  [data-theme="light"] #dock-nav{background:rgba(24,24,27,0.94) !important;}
-  [data-theme="light"] #dock-pill{background:rgba(255,255,255,0.16) !important;}
-  [data-theme="light"] #dock-nav a[data-dock]{color:#A1A1AA !important;}
-  [data-theme="light"] #dock-nav a[data-dock][data-active="1"]{color:#FFFFFF !important;}
+  :where(#root)[data-theme="light"] #dock-nav{background:rgba(24,24,27,0.94) !important;}
+  :where(#root)[data-theme="light"] #dock-pill{background:rgba(255,255,255,0.16) !important;}
+  :where(#root)[data-theme="light"] #dock-nav a[data-dock]{color:#A1A1AA !important;}
+  :where(#root)[data-theme="light"] #dock-nav a[data-dock][data-active="1"]{color:#FFFFFF !important;}
   [data-side],main{min-width:0;}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}}
   @media (max-width:980px){
@@ -189,8 +189,8 @@
   }
   /* Craft gallery (homepage teaser + craft.html). Tiles share one height per row so the bento lines up.
      To fill a slot: replace the .craft-ph span with <img src="uploads/craft-NN.png" alt="…">. */
-  [data-theme="light"]{--craft-line:rgba(24,24,27,.08); --craft-line-hover:rgba(24,24,27,.2); --craft-dot:rgba(24,24,27,.14);}
-  [data-theme="dark"]{--craft-line:rgba(255,255,255,.08); --craft-line-hover:rgba(255,255,255,.22); --craft-dot:rgba(255,255,255,.1);}
+  :where(#root)[data-theme="light"]{--craft-line:rgba(24,24,27,.08); --craft-line-hover:rgba(24,24,27,.2); --craft-dot:rgba(24,24,27,.14);}
+  :where(#root)[data-theme="dark"]{--craft-line:rgba(255,255,255,.08); --craft-line-hover:rgba(255,255,255,.22); --craft-dot:rgba(255,255,255,.1);}
   .craft-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px;}
   .craft-tile{grid-column:span 2; position:relative; display:block; min-width:0; color:inherit; border-radius:14px;}
   .craft-tile[data-size="md"]{grid-column:span 3;}
@@ -359,9 +359,9 @@
             <div style="margin-top:16px;">
               <div>
                 <div data-worktitle="" style="display:flex; justify-content:space-between; align-items:baseline; gap:16px;">
-                  <span style="font-size:1.12rem; font-weight:600; letter-spacing:-0.01em; flex:1; min-width:0;">eFishery: Warehouse &amp; Transport Management</span>
+                  <span style="font-size:1.12rem; font-weight:600; letter-spacing:-0.01em; flex:1; min-width:0;">Designing Logistics for an Aquaculture Startup</span>
                 </div>
-                <p style="font-size:0.9rem; color:var(--muted); margin:8px 0 0; max-width:64ch; line-height:1.55;">Replaced spreadsheet and Slack-based logistics with one connected warehouse and transport system.</p>
+                <p style="font-size:0.9rem; color:var(--muted); margin:8px 0 0; max-width:64ch; line-height:1.55;">How mapping undocumented work led to one connected system for eFishery's warehouse and transport teams.</p>
                 <dl data-metrics="" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:18px 0 0; padding:16px 0 0; border-top:1px solid var(--line);"><div style="min-width:0;"><dt style="font-size:clamp(1.2rem,2vw,1.5rem); font-weight:600; letter-spacing:-0.02em; color:var(--c-efishery);">~40%</dt><dd style="margin:2px 0 0; font-size:0.8rem; line-height:1.4; color:var(--muted);">fewer inventory errors</dd></div><div style="min-width:0;"><dt style="font-size:clamp(1.2rem,2vw,1.5rem); font-weight:600; letter-spacing:-0.02em; color:var(--c-efishery);">~25%</dt><dd style="margin:2px 0 0; font-size:0.8rem; line-height:1.4; color:var(--muted);">lower shipment costs</dd></div><div style="min-width:0;"><dt style="font-size:clamp(1.2rem,2vw,1.5rem); font-weight:600; letter-spacing:-0.02em; color:var(--c-efishery);">+30%</dt><dd style="margin:2px 0 0; font-size:0.8rem; line-height:1.4; color:var(--muted);">faster delivery</dd></div></dl>
                 <span data-btn="" style="display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:var(--inv-bg); color:var(--inv-text); padding:10px 20px; border-radius:100px; font-size:0.85rem; font-weight:500; transition:opacity .25s ease;" style-hover="opacity:0.88">Read case study</span>
               </div>

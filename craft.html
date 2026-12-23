@@ -132,8 +132,8 @@
   }
   /* Craft gallery (homepage teaser + craft.html). Tiles share one height per row so the bento lines up.
      To fill a slot: replace the .craft-ph span with <img src="uploads/craft-NN.png" alt="…">. */
-  [data-theme="light"]{--craft-line:rgba(24,24,27,.08); --craft-line-hover:rgba(24,24,27,.2); --craft-dot:rgba(24,24,27,.14);}
-  [data-theme="dark"]{--craft-line:rgba(255,255,255,.08); --craft-line-hover:rgba(255,255,255,.22); --craft-dot:rgba(255,255,255,.1);}
+  :where(#root)[data-theme="light"]{--craft-line:rgba(24,24,27,.08); --craft-line-hover:rgba(24,24,27,.2); --craft-dot:rgba(24,24,27,.14);}
+  :where(#root)[data-theme="dark"]{--craft-line:rgba(255,255,255,.08); --craft-line-hover:rgba(255,255,255,.22); --craft-dot:rgba(255,255,255,.1);}
   .craft-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px;}
   .craft-tile{grid-column:span 2; position:relative; display:block; min-width:0; color:inherit; border-radius:14px;}
   .craft-tile[data-size="md"]{grid-column:span 3;}
@@ -239,7 +239,7 @@
     <!-- PAGE HEADER: no sidebar here, the gallery gets the full width -->
     <header data-craft-head="">
       <div class="ch-top">
-        <a href="index.html#craft" aria-label="Back to home" style="width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); transition:border-color .2s ease;" style-hover="border-color:var(--muted)">←</a>
+        <a href="index.html#craft" aria-label="Back to home" style="width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text); transition:border-color .2s ease;" style-hover="border-color:var(--muted)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path></svg></a>
       </div>
       <div class="ch-title">
         <div>
